@@ -1,0 +1,8 @@
+# SUPERSEDED — see 02-intent-spec.md
+#
+# This was the first-draft YAML intent spec. The auditor's parser only
+# recognizes `---`-delimited frontmatter or markdown headings, so the raw-YAML
+# form scored 1/25 (sections undetected). The audited spec lives in:
+#
+#   02-intent-spec.md      (the 25/25 spec)
+#   02b-intent-audit.md    (the audit trail)

@@ -1,0 +1,5 @@
+# Cedarbridge Ventures — demo config (fictional fund; synthetic momentum data)
+portfolio = ["ninjaone", "ramp", "wiz", "anthropic", "deel"]
+recipients = ["gp@cedarbridge.vc", "analyst@cedarbridge.vc"]
+exclude = []
+momentum_threshold = 60

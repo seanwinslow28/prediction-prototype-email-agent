@@ -1,0 +1,170 @@
+{
+  "_note": "SYNTHETIC, ILLUSTRATIVE DATA. Company names + funding facts are real-ish public references; momentum-relevant fields (headcount deltas, scores) are synthetic and engineered to show range. Cedarbridge Ventures is a fictional fund.",
+  "organizations": [
+    {
+      "uuid": "u-ninjaone", "permalink": "ninjaone", "name": "NinjaOne",
+      "short_description": "IT platform for endpoint management.",
+      "categories": ["Cyber Security", "IT Infrastructure"],
+      "num_employees_enum": "c_01001_05000", "founded_on": "2013-01-01",
+      "funding_total": 1200000000, "last_funding_type": "Series C",
+      "last_funding_at": "2026-06-01", "num_funding_rounds": 5,
+      "headcount": 1500, "headcount_delta_pct": -0.03, "hub_tags": ["unicorn"],
+      "funding_rounds": [
+        {"uuid": "r-ninjaone-c", "investment_type": "Series C", "money_raised": 400000000, "announced_on": "2026-06-01", "lead_investors": ["ICONIQ Growth"]}
+      ],
+      "news": [
+        {"uuid": "n-ninjaone-1", "posted_on": "2026-06-02", "title": "NinjaOne raises $400M Series C at a $5B valuation", "sentiment": "positive"}
+      ],
+      "cb_growth_score": 96, "cb_heat_score": 88, "updated_at": "2026-06-20"
+    },
+    {
+      "uuid": "u-ramp", "permalink": "ramp", "name": "Ramp",
+      "short_description": "Corporate cards and spend management.",
+      "categories": ["FinTech", "Financial Services"],
+      "num_employees_enum": "c_01001_05000", "founded_on": "2019-03-01",
+      "funding_total": 1800000000, "last_funding_type": "Series E",
+      "last_funding_at": "2026-06-10", "num_funding_rounds": 7,
+      "headcount": 1300, "headcount_delta_pct": 0.22, "hub_tags": ["unicorn"],
+      "funding_rounds": [
+        {"uuid": "r-ramp-e", "investment_type": "Series E", "money_raised": 300000000, "announced_on": "2026-06-10", "lead_investors": ["Founders Fund"]}
+      ],
+      "news": [],
+      "cb_growth_score": 91, "cb_heat_score": 84, "updated_at": "2026-06-22"
+    },
+    {
+      "uuid": "u-wiz", "permalink": "wiz", "name": "Wiz",
+      "short_description": "Cloud security platform.",
+      "categories": ["Cyber Security", "Cloud Security"],
+      "num_employees_enum": "c_01001_05000", "founded_on": "2020-01-01",
+      "funding_total": 1900000000, "last_funding_type": "Series E",
+      "last_funding_at": "2026-05-15", "num_funding_rounds": 5,
+      "headcount": 1800, "headcount_delta_pct": 0.15, "hub_tags": ["unicorn"],
+      "funding_rounds": [
+        {"uuid": "r-wiz-e", "investment_type": "Series E", "money_raised": 1000000000, "announced_on": "2026-05-15", "lead_investors": ["Thrive Capital"]}
+      ],
+      "news": [],
+      "cb_growth_score": 94, "cb_heat_score": 90, "updated_at": "2026-06-21"
+    },
+    {
+      "uuid": "u-anthropic", "permalink": "anthropic", "name": "Anthropic",
+      "short_description": "AI safety and research company.",
+      "categories": ["Artificial Intelligence", "AI Infrastructure"],
+      "num_employees_enum": "c_01001_05000", "founded_on": "2021-01-01",
+      "funding_total": 8000000000, "last_funding_type": "Series F",
+      "last_funding_at": "2026-03-01", "num_funding_rounds": 6,
+      "headcount": 2500, "headcount_delta_pct": 0.30, "hub_tags": ["unicorn"],
+      "funding_rounds": [
+        {"uuid": "r-anthropic-f", "investment_type": "Series F", "money_raised": 2000000000, "announced_on": "2026-03-01", "lead_investors": ["Lightspeed"]}
+      ],
+      "news": [
+        {"uuid": "n-anthropic-1", "posted_on": "2026-06-18", "title": "Anthropic expands enterprise platform", "sentiment": "positive"}
+      ],
+      "cb_growth_score": 99, "cb_heat_score": 97, "updated_at": "2026-06-25"
+    },
+    {
+      "uuid": "u-deel", "permalink": "deel", "name": "Deel",
+      "short_description": "Global payroll and HR for distributed teams.",
+      "categories": ["HR Tech", "FinTech"],
+      "num_employees_enum": "c_05001_10000", "founded_on": "2019-01-01",
+      "funding_total": 1000000000, "last_funding_type": "Series D",
+      "last_funding_at": "2025-11-01", "num_funding_rounds": 6,
+      "headcount": 5000, "headcount_delta_pct": 0.05, "hub_tags": ["unicorn"],
+      "funding_rounds": [
+        {"uuid": "r-deel-d", "investment_type": "Series D", "money_raised": 50000000, "announced_on": "2025-11-01", "lead_investors": ["Coatue"]}
+      ],
+      "news": [],
+      "cb_growth_score": 78, "cb_heat_score": 70, "updated_at": "2026-06-15"
+    },
+    {
+      "uuid": "u-sentinelone", "permalink": "sentinelone", "name": "SentinelOne",
+      "short_description": "Autonomous endpoint protection.",
+      "categories": ["Cyber Security"],
+      "num_employees_enum": "c_01001_05000", "founded_on": "2013-01-01",
+      "funding_total": 700000000, "last_funding_type": "Post-IPO",
+      "last_funding_at": "2025-09-01", "num_funding_rounds": 8,
+      "headcount": 2200, "headcount_delta_pct": 0.04, "hub_tags": [],
+      "funding_rounds": [
+        {"uuid": "r-s1-ipo", "investment_type": "Post-IPO Equity", "money_raised": 100000000, "announced_on": "2025-09-01", "lead_investors": []}
+      ],
+      "news": [], "cb_growth_score": 72, "cb_heat_score": 66, "updated_at": "2026-06-10"
+    },
+    {
+      "uuid": "u-arctic-wolf", "permalink": "arctic-wolf", "name": "Arctic Wolf",
+      "short_description": "Security operations platform.",
+      "categories": ["Cyber Security"],
+      "num_employees_enum": "c_01001_05000", "founded_on": "2012-01-01",
+      "funding_total": 900000000, "last_funding_type": "Series F",
+      "last_funding_at": "2026-06-20", "num_funding_rounds": 7,
+      "headcount": 2500, "headcount_delta_pct": 0.12, "hub_tags": ["unicorn"],
+      "funding_rounds": [
+        {"uuid": "r-aw-f", "investment_type": "Series F", "money_raised": 200000000, "announced_on": "2026-06-20", "lead_investors": ["Owl Rock"]}
+      ],
+      "news": [], "cb_growth_score": 81, "cb_heat_score": 79, "updated_at": "2026-06-24"
+    },
+    {
+      "uuid": "u-brex", "permalink": "brex", "name": "Brex",
+      "short_description": "Corporate cards and financial stack for startups.",
+      "categories": ["FinTech", "Financial Services"],
+      "num_employees_enum": "c_01001_05000", "founded_on": "2017-01-01",
+      "funding_total": 1500000000, "last_funding_type": "Series D",
+      "last_funding_at": "2025-12-01", "num_funding_rounds": 6,
+      "headcount": 1200, "headcount_delta_pct": 0.02, "hub_tags": ["unicorn"],
+      "funding_rounds": [
+        {"uuid": "r-brex-d", "investment_type": "Series D", "money_raised": 150000000, "announced_on": "2025-12-01", "lead_investors": ["Greenoaks"]}
+      ],
+      "news": [], "cb_growth_score": 74, "cb_heat_score": 68, "updated_at": "2026-06-12"
+    },
+    {
+      "uuid": "u-mercury", "permalink": "mercury", "name": "Mercury",
+      "short_description": "Banking stack for startups.",
+      "categories": ["FinTech", "Financial Services"],
+      "num_employees_enum": "c_00501_01000", "founded_on": "2017-01-01",
+      "funding_total": 500000000, "last_funding_type": "Series C",
+      "last_funding_at": "2026-04-01", "num_funding_rounds": 4,
+      "headcount": 900, "headcount_delta_pct": 0.18, "hub_tags": ["unicorn"],
+      "funding_rounds": [
+        {"uuid": "r-mercury-c", "investment_type": "Series C", "money_raised": 100000000, "announced_on": "2026-04-01", "lead_investors": ["Sequoia"]}
+      ],
+      "news": [], "cb_growth_score": 83, "cb_heat_score": 77, "updated_at": "2026-06-19"
+    },
+    {
+      "uuid": "u-openai", "permalink": "openai", "name": "OpenAI",
+      "short_description": "AI research and deployment company.",
+      "categories": ["Artificial Intelligence", "AI Infrastructure"],
+      "num_employees_enum": "c_01001_05000", "founded_on": "2015-01-01",
+      "funding_total": 20000000000, "last_funding_type": "Series G",
+      "last_funding_at": "2026-04-15", "num_funding_rounds": 7,
+      "headcount": 3000, "headcount_delta_pct": 0.28, "hub_tags": ["unicorn"],
+      "funding_rounds": [
+        {"uuid": "r-openai-g", "investment_type": "Series G", "money_raised": 5000000000, "announced_on": "2026-04-15", "lead_investors": ["Thrive Capital"]}
+      ],
+      "news": [], "cb_growth_score": 98, "cb_heat_score": 99, "updated_at": "2026-06-25"
+    },
+    {
+      "uuid": "u-cohere", "permalink": "cohere", "name": "Cohere",
+      "short_description": "Enterprise LLM platform.",
+      "categories": ["Artificial Intelligence", "AI Infrastructure"],
+      "num_employees_enum": "c_00251_00500", "founded_on": "2019-01-01",
+      "funding_total": 950000000, "last_funding_type": "Series D",
+      "last_funding_at": "2026-01-10", "num_funding_rounds": 5,
+      "headcount": 500, "headcount_delta_pct": 0.10, "hub_tags": ["unicorn"],
+      "funding_rounds": [
+        {"uuid": "r-cohere-d", "investment_type": "Series D", "money_raised": 500000000, "announced_on": "2026-01-10", "lead_investors": ["Inovia"]}
+      ],
+      "news": [], "cb_growth_score": 80, "cb_heat_score": 75, "updated_at": "2026-06-14"
+    },
+    {
+      "uuid": "u-rippling", "permalink": "rippling", "name": "Rippling",
+      "short_description": "Workforce management platform.",
+      "categories": ["HR Tech", "FinTech"],
+      "num_employees_enum": "c_01001_05000", "founded_on": "2016-01-01",
+      "funding_total": 1400000000, "last_funding_type": "Series F",
+      "last_funding_at": "2026-05-20", "num_funding_rounds": 7,
+      "headcount": 3500, "headcount_delta_pct": 0.20, "hub_tags": ["unicorn"],
+      "funding_rounds": [
+        {"uuid": "r-rippling-f", "investment_type": "Series F", "money_raised": 200000000, "announced_on": "2026-05-20", "lead_investors": ["Coatue"]}
+      ],
+      "news": [], "cb_growth_score": 90, "cb_heat_score": 86, "updated_at": "2026-06-23"
+    }
+  ]
+}

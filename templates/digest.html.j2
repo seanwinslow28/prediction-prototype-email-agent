@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+ body{font-family:'Public Sans',system-ui,sans-serif;color:#212b36;background:#fafafa;margin:0;padding:24px}
+ .wrap{max-width:640px;margin:0 auto}
+ h1{font-size:20px;color:#146aff;margin:0 0 4px}
+ h2{font-size:15px;color:#212b36;margin:0 0 8px}
+ .mover{background:#fff;border:1px solid #e6e8eb;border-radius:8px;padding:16px;margin:12px 0}
+ .score{font-size:28px;font-weight:600}
+ .conf-high{color:#0b7a55}.conf-medium{color:#3552c4}.conf-low{color:#b3471d}
+ .why{color:#60788c;font-size:13px;margin:6px 0 0;padding-left:18px}
+ .sec{margin-top:24px}.evt{font-size:14px;margin:6px 0}
+</style></head><body><div class="wrap">
+ <h1>{{ d.subject }}</h1>
+ <p style="white-space:pre-line;font-size:14px">{{ narrative }}</p>
+ {% if d.sections.momentum_movers %}<div class="sec"><h2>Momentum movers</h2>
+ {% for m in d.sections.momentum_movers %}
+   <div class="mover"><span class="score">{{ m.score }}</span>
+     <span class="conf-{{ m.confidence }}"> &middot; {{ m.confidence }} confidence</span>
+     <strong> {{ m.name }}</strong>
+     <ul class="why">{% for w in m.why %}<li>{{ w }}</li>{% endfor %}</ul>
+   </div>{% endfor %}</div>{% endif %}
+ {% if d.sections.new_events %}<div class="sec"><h2>New events</h2>
+   {% for e in d.sections.new_events %}<div class="evt">{{ e.summary }}</div>{% endfor %}</div>{% endif %}
+ {% if d.sections.competitive_watch %}<div class="sec"><h2>Competitive watch</h2>
+   {% for c in d.sections.competitive_watch %}<div class="evt">{{ c.name }} &mdash; {{ c.categories|join(", ") }}</div>{% endfor %}</div>{% endif %}
+ <p style="color:#9aa7b2;font-size:11px;margin-top:24px">Synthetic, illustrative data. Momentum is a transparent v0 rubric &mdash; see the intent spec.</p>
+</div></body></html>
