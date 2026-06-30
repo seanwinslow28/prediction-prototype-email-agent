@@ -5,6 +5,8 @@ from pydantic import BaseModel
 from vcbrief.models import Organization
 from vcbrief.snapshot import Snapshot
 
+# "momentum_shift" is a forward-declared kind for a later layer; detect_changes does
+# not emit it yet (it would need its own id scheme + seen-set for dedupe).
 SignalKind = Literal["new_funding", "news", "momentum_shift"]
 
 

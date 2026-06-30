@@ -7,6 +7,7 @@ def test_first_run_is_a_flagged_baseline():
     src = MockSource(); orgs = src.organizations(["ninjaone", "ramp"])
     result = detect_changes(prev=None, orgs=orgs)
     assert result.is_baseline is True
+    assert result.signals == []          # baseline emits no change signals
 
 def test_rerun_on_identical_data_surfaces_nothing():
     src = MockSource(); orgs = src.organizations(["ninjaone", "ramp"])
