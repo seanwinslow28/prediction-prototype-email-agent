@@ -24,8 +24,8 @@ class Config(BaseModel):
 
 def load_config(path: str | Path) -> Config:
     try:
-        data = tomllib.loads(Path(path).read_text())
-    except (OSError, tomllib.TOMLDecodeError) as e:
+        data = tomllib.loads(Path(path).read_bytes().decode("utf-8"))
+    except (OSError, UnicodeDecodeError, tomllib.TOMLDecodeError) as e:
         raise ConfigError(f"Could not read config {path}: {e}") from e
     try:
         return Config(**data)
