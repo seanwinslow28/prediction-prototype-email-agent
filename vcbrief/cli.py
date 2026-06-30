@@ -1,14 +1,55 @@
-"""argparse entrypoint. BUILD per docs/03-implementation-plan.md Task 11.
-
-  python -m vcbrief.cli --config config.example.toml            # writes out/digest_preview.html
-  python -m vcbrief.cli --config config.example.toml --send     # needs VCBRIEF_SMTP_* env + recipients
-"""
+# vcbrief/cli.py
 from __future__ import annotations
+import argparse, os
+from pathlib import Path
+from vcbrief.config import load_config, ConfigError
+from vcbrief.data.mock_source import MockSource
+from vcbrief.email_send import SMTPConfig
+from vcbrief.run import run
 
+def _smtp_from_env() -> SMTPConfig | None:
+    keys = ("VCBRIEF_SMTP_HOST", "VCBRIEF_SMTP_PORT", "VCBRIEF_SMTP_USER",
+            "VCBRIEF_SMTP_PASS", "VCBRIEF_SMTP_FROM")
+    vals = [os.environ.get(k) for k in keys]
+    if not all(vals):
+        return None
+    return SMTPConfig(host=vals[0], port=int(vals[1]), user=vals[2], password=vals[3], sender=vals[4])
 
 def main(argv: list[str] | None = None) -> int:
-    raise NotImplementedError("Build per docs/03-implementation-plan.md Task 11")
+    ap = argparse.ArgumentParser(description="VC intelligence briefing agent")
+    ap.add_argument("--config", required=True)
+    ap.add_argument("--send", action="store_true", help="actually email (needs SMTP env + recipients)")
+    ap.add_argument("--preview-dir", default="out")
+    ap.add_argument("--snapshot", default="out/snapshot.json")
+    args = ap.parse_args(argv)
+    try:
+        cfg = load_config(args.config)
+    except ConfigError as e:
+        print(f"Config error: {e}"); return 2
+    Path(args.preview_dir).mkdir(parents=True, exist_ok=True)
+    # LLM client is None unless an API key is present (narration falls back to the template).
+    client = None
+    try:
+        import anthropic  # noqa: F401
+        if os.environ.get("ANTHROPIC_API_KEY"):
+            from vcbrief.narrate import LLMClient  # noqa: F401
+            client = _AnthropicClient()
+    except Exception:
+        client = None
+    result = run(cfg, source=MockSource(), llm_client=client, send=args.send,
+                 preview_dir=Path(args.preview_dir), snapshot_path=Path(args.snapshot),
+                 smtp=_smtp_from_env())
+    print(f"Preview written: {result.preview_path}")
+    return 0
 
+class _AnthropicClient:
+    """Thin wrapper so narrate.LLMClient.complete(prompt)->str works. Narration only."""
+    def complete(self, prompt: str) -> str:
+        import anthropic
+        msg = anthropic.Anthropic().messages.create(
+            model="claude-sonnet-4-6", max_tokens=700,
+            messages=[{"role": "user", "content": prompt}])
+        return "".join(b.text for b in msg.content if getattr(b, "type", "") == "text")
 
 if __name__ == "__main__":
     raise SystemExit(main())
