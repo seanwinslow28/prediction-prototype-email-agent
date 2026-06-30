@@ -1,9 +1,49 @@
-"""Assemble the four digest sections from computed facts. BUILD per Task 7."""
+# vcbrief/digest.py
 from __future__ import annotations
+import re
+from pydantic import BaseModel
 from vcbrief.models import Organization, MomentumScore
+from vcbrief.derive import competitors_for
+from vcbrief.signals import Detection
 
+class Digest(BaseModel):
+    subject: str
+    is_baseline: bool
+    sections: dict[str, list[dict]]
+
+    def computed_facts(self) -> set[str]:
+        """Every numeric token the digest asserts — the allow-list the narrative must stay within."""
+        blob = self.model_dump_json()
+        return {m.rstrip(",.") for m in re.findall(r"\d[\d,\.]*", blob)}
 
 def assemble_digest(*, orgs: list[Organization], scores: dict[str, MomentumScore],
-                    detection, universe: list[Organization], threshold: int):
-    """Return a Digest (subject + sections). Pure computed facts; the narrative is added later."""
-    raise NotImplementedError("Build per docs/03-implementation-plan.md Task 7")
+                    detection: Detection, universe: list[Organization], threshold: int) -> Digest:
+    movers = []
+    for o in sorted(orgs, key=lambda x: scores[x.permalink].score, reverse=True):
+        ms = scores[o.permalink]
+        if ms.score >= threshold:
+            movers.append({
+                "name": o.name, "company_id": o.permalink, "score": ms.score,
+                "confidence": ms.confidence,
+                "why": [f"{f.evidence} ({f.contribution:+.0f} pts)" for f in ms.factors],
+            })
+    events = [{"company_id": s.company_id, "kind": s.kind, "summary": s.summary}
+              for s in detection.signals]
+    portfolio_cats = {c for o in orgs for c in o.categories}
+    watch = [{"name": c.name, "company_id": c.permalink, "categories": c.categories}
+             for o in orgs for c in competitors_for(o, universe)
+             if c.permalink not in {x.permalink for x in orgs}]
+    # de-dup competitive watch by permalink
+    seen, watch_unique = set(), []
+    for w in watch:
+        if w["company_id"] not in seen:
+            seen.add(w["company_id"]); watch_unique.append(w)
+    pulse = [{"market": m, "portfolio_count": sum(1 for o in orgs if m in o.categories)}
+             for m in sorted(portfolio_cats)]
+    n_hot = len(movers)
+    subject = (f"{n_hot} portfolio compan{'y' if n_hot == 1 else 'ies'} moving"
+               + (f" · {len(events)} new event{'s' if len(events) != 1 else ''}" if events else ""))
+    return Digest(subject=subject, is_baseline=detection.is_baseline, sections={
+        "momentum_movers": movers, "new_events": events,
+        "competitive_watch": watch_unique, "market_pulse": pulse,
+    })
