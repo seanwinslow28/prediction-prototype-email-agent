@@ -3,7 +3,7 @@ name = "vcbrief"
 version = "0.1.0"
 description = "VC intelligence briefing agent — explainable momentum digests over Crunchbase-shaped data"
 requires-python = ">=3.12"
-dependencies = ["pydantic>=2.6", "jinja2>=3.1", "anthropic>=0.39"]
+dependencies = ["pydantic[email]>=2.6", "jinja2>=3.1", "anthropic>=0.39"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8.0"]
