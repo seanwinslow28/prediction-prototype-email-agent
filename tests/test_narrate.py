@@ -15,7 +15,7 @@ def test_validator_handles_trailing_punctuation_on_prose_numbers():
     digest.computed_facts() strips trailing punctuation from JSON tokens; prose-side must match."""
     assert has_no_fabricated_numbers("Scores were 96, 88, and 400.", FACTS) is True
 
-def test_narrate_falls_back_to_template_when_no_client(monkeypatch):
+def test_narrate_falls_back_to_template_when_no_client():
     from vcbrief.digest import Digest
     d = Digest(subject="s", is_baseline=False, sections={"momentum_movers": [], "new_events": [], "competitive_watch": [], "market_pulse": []})
     out = narrate(d, client=None)
