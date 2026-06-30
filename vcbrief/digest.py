@@ -30,9 +30,10 @@ def assemble_digest(*, orgs: list[Organization], scores: dict[str, MomentumScore
     events = [{"company_id": s.company_id, "kind": s.kind, "summary": s.summary}
               for s in detection.signals]
     portfolio_cats = {c for o in orgs for c in o.categories}
+    watchlist_perms = {o.permalink for o in orgs}
     watch = [{"name": c.name, "company_id": c.permalink, "categories": c.categories}
              for o in orgs for c in competitors_for(o, universe)
-             if c.permalink not in {x.permalink for x in orgs}]
+             if c.permalink not in watchlist_perms]
     # de-dup competitive watch by permalink
     seen, watch_unique = set(), []
     for w in watch:
