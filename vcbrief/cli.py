@@ -5,6 +5,7 @@ from pathlib import Path
 from vcbrief.config import load_config, ConfigError
 from vcbrief.data.mock_source import MockSource
 from vcbrief.email_send import SMTPConfig
+from vcbrief.snapshot import SnapshotError
 from vcbrief.run import run
 
 _NARRATION_MODEL = "claude-sonnet-4-6"   # narration only; the rubric owns every number
@@ -46,9 +47,13 @@ def main(argv: list[str] | None = None) -> int:
             client = _AnthropicClient()
     except Exception:
         client = None
-    result = run(cfg, source=MockSource(), llm_client=client, send=args.send,
-                 preview_dir=Path(args.preview_dir), snapshot_path=Path(args.snapshot),
-                 smtp=_smtp_from_env())
+    try:
+        result = run(cfg, source=MockSource(), llm_client=client, send=args.send,
+                     preview_dir=Path(args.preview_dir), snapshot_path=Path(args.snapshot),
+                     smtp=_smtp_from_env())
+    except SnapshotError as e:
+        # Spec stop-rule: corrupt/unreadable snapshot state halts delivery cleanly.
+        print(f"Snapshot error: {e}"); return 3
     print(f"Preview written: {result.preview_path}")
     return 0
 

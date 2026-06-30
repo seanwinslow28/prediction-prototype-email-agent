@@ -2,8 +2,14 @@
 from __future__ import annotations
 import json
 from pathlib import Path
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, ValidationError
 from vcbrief.models import Organization
+
+
+class SnapshotError(Exception):
+    """Raised when the persisted snapshot exists but cannot be parsed. Per the intent
+    spec stop-rule, corrupt/unreadable snapshot state must halt delivery cleanly rather
+    than be silently treated as a first run (which would re-fire everything as new)."""
 
 
 class Snapshot(BaseModel):
@@ -22,7 +28,14 @@ class Snapshot(BaseModel):
     @classmethod
     def load(cls, path: str | Path) -> "Snapshot | None":
         p = Path(path)
-        return cls(**json.loads(p.read_text())) if p.exists() else None
+        if not p.exists():
+            return None
+        try:
+            return cls(**json.loads(p.read_text()))
+        except (json.JSONDecodeError, ValidationError, OSError, UnicodeDecodeError) as e:
+            raise SnapshotError(
+                f"Snapshot at {p} is unreadable ({e}); halting to avoid false-new signals."
+            ) from e
 
     def save(self, path: str | Path) -> None:
         Path(path).write_text(self.model_dump_json(indent=2))

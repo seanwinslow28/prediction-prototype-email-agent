@@ -1,7 +1,20 @@
 # tests/test_signals.py
+import pytest
 from vcbrief.data.mock_source import MockSource
-from vcbrief.snapshot import Snapshot
+from vcbrief.snapshot import Snapshot, SnapshotError
 from vcbrief.signals import detect_changes
+
+
+def test_corrupt_snapshot_halts_cleanly(tmp_path):
+    # Spec stop-rule: a corrupt snapshot must raise a clean SnapshotError (halt),
+    # never be silently treated as a first run (which would re-fire everything as new).
+    p = tmp_path / "snap.json"; p.write_text("{ not valid json")
+    with pytest.raises(SnapshotError):
+        Snapshot.load(p)
+
+
+def test_missing_snapshot_is_a_clean_first_run(tmp_path):
+    assert Snapshot.load(tmp_path / "absent.json") is None   # missing != corrupt
 
 def test_first_run_is_a_flagged_baseline():
     src = MockSource(); orgs = src.organizations(["ninjaone", "ramp"])
