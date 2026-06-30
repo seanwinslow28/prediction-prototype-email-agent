@@ -1,0 +1,26 @@
+import pytest
+from vcbrief.config import load_config, Config, ConfigError
+
+GOOD = """
+portfolio = ["acme", "globex"]
+recipients = ["gp@cedarbridge.vc", "analyst@cedarbridge.vc"]
+exclude = []
+momentum_threshold = 60
+"""
+
+def test_loads_valid_config(tmp_path):
+    p = tmp_path / "c.toml"; p.write_text(GOOD)
+    cfg = load_config(p)
+    assert isinstance(cfg, Config)
+    assert cfg.portfolio == ["acme", "globex"]
+    assert cfg.momentum_threshold == 60
+
+def test_empty_portfolio_is_rejected(tmp_path):
+    p = tmp_path / "c.toml"; p.write_text('portfolio = []\nrecipients = ["a@b.co"]\n')
+    with pytest.raises(ConfigError):
+        load_config(p)
+
+def test_bad_email_is_rejected(tmp_path):
+    p = tmp_path / "c.toml"; p.write_text('portfolio = ["acme"]\nrecipients = ["not-an-email"]\n')
+    with pytest.raises(ConfigError):
+        load_config(p)

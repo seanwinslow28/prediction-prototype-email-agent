@@ -1,12 +1,33 @@
 """Config loading + validation. BUILD per docs/03-implementation-plan.md Task 2."""
 from __future__ import annotations
+import tomllib
 from pathlib import Path
+from pydantic import BaseModel, EmailStr, Field, ValidationError, field_validator
 
 
 class ConfigError(Exception):
     """Raised for any invalid configuration — surfaced to the user, never a traceback."""
 
 
-def load_config(path: str | Path):
-    """Return a validated Config (portfolio, recipients, exclude, momentum_threshold)."""
-    raise NotImplementedError("Build per docs/03-implementation-plan.md Task 2")
+class Config(BaseModel):
+    portfolio: list[str] = Field(min_length=1)        # company permalinks
+    recipients: list[EmailStr] = Field(min_length=1)
+    exclude: list[str] = Field(default_factory=list)
+    momentum_threshold: int = 60                      # 0-100 inclusion cutoff
+
+    @field_validator("momentum_threshold")
+    @classmethod
+    def _in_range(cls, v: int) -> int:
+        if not 0 <= v <= 100:
+            raise ValueError("momentum_threshold must be 0-100")
+        return v
+
+def load_config(path: str | Path) -> Config:
+    try:
+        data = tomllib.loads(Path(path).read_text())
+    except (OSError, tomllib.TOMLDecodeError) as e:
+        raise ConfigError(f"Could not read config {path}: {e}") from e
+    try:
+        return Config(**data)
+    except ValidationError as e:
+        raise ConfigError(f"Invalid config: {e}") from e
