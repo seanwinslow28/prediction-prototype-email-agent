@@ -8,25 +8,32 @@ never a raw data dump. Synthetic, illustrative data only.
 Built **spec-first** to prove a point: you plan an agent like this, you don't vibe-code it,
 so it doesn't break. The full story is in [`docs/`](./docs).
 
-## Status: skeleton
+## Status: walking skeleton complete
 
-The foundational layer is **real and runnable** — typed Crunchbase-shaped models, a read-only
-`DataSource` seam, and a 12-company seeded fixture (Cedarbridge Ventures). The logic modules
-are **typed stubs** that raise `NotImplementedError` pointing at their task in
-[`docs/03-implementation-plan.md`](./docs/03-implementation-plan.md). Build them test-first
-from that plan.
+The full P0 vertical slice is **built and green** — typed Crunchbase-shaped models, a read-only
+`DataSource` seam over a 12-company seeded fixture (Cedarbridge Ventures), the transparent
+momentum rubric, snapshot-diff signal dedupe, digest assembly, LLM narration with a fabrication
+validator, HTML render, and a three-gate guarded send — wired end-to-end behind a CLI. Built
+test-first from [`docs/03-implementation-plan.md`](./docs/03-implementation-plan.md); the suite
+runs fully offline (no network, no API key).
 
 ```bash
 python -m venv .venv && . .venv/bin/activate
 pip install -e ".[dev]"
-pytest -q                       # the skeleton smoke test is green
+pytest -q                       # full suite green (40 tests, offline)
 ```
 
-Once the plan is executed:
+Generate a briefing preview from the demo config:
 
 ```bash
 python -m vcbrief.cli --config config.example.toml          # writes out/digest_preview.html
-# on-demand real send (needs SMTP env + a non-empty recipient list):
+```
+
+Open `out/digest_preview.html` — momentum movers show a score and the decomposed "why"; the
+first run is a flagged baseline, and re-running surfaces only what changed. On-demand real send
+(refuses cleanly unless `--send` **and** SMTP env **and** a non-empty recipient list are all present):
+
+```bash
 export VCBRIEF_SMTP_HOST=smtp.gmail.com VCBRIEF_SMTP_PORT=587 \
        VCBRIEF_SMTP_USER=you@gmail.com VCBRIEF_SMTP_PASS=app-password \
        VCBRIEF_SMTP_FROM=you@gmail.com
