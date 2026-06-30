@@ -18,6 +18,8 @@ def test_send_without_creds_is_refused(tmp_path):
     with pytest.raises(SendRefused):
         s.deliver(html="<html/>", subject="s", recipients=["a@b.co"],
                   send=True, smtp=None, preview_dir=tmp_path)
+    assert (tmp_path / "digest_preview.html").exists()   # preview still written on refuse
+    assert s.transport.sent == []                         # and nothing was sent
 
 def test_send_with_empty_recipients_is_refused(tmp_path):
     s = EmailSender(transport=FakeSMTP())
@@ -25,6 +27,8 @@ def test_send_with_empty_recipients_is_refused(tmp_path):
     with pytest.raises(SendRefused):
         s.deliver(html="<html/>", subject="s", recipients=[],
                   send=True, smtp=smtp, preview_dir=tmp_path)
+    assert (tmp_path / "digest_preview.html").exists()   # preview still written on refuse
+    assert s.transport.sent == []                         # and nothing was sent
 
 def test_send_with_all_gates_present_sends(tmp_path):
     s = EmailSender(transport=FakeSMTP())
