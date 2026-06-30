@@ -26,3 +26,12 @@ def test_missing_input_lowers_confidence_not_imputed():
     ms = score_company(ninja, uni)
     assert "headcount_growth" in ms.missing_inputs
     assert ms.confidence in ("low", "medium")
+
+def test_two_missing_inputs_yield_low_confidence():
+    src = MockSource(); uni = src.all_organizations()
+    ninja = src.organizations(["ninjaone"])[0]
+    ninja.headcount_delta_pct = float("nan")        # missing #1
+    ninja.funding_rounds = []                        # missing #2 (last_round_size -> nan)
+    ms = score_company(ninja, uni)
+    assert set(ms.missing_inputs) >= {"headcount_growth", "last_round_size"}
+    assert ms.confidence == "low"                    # >=2 missing -> low, never imputed

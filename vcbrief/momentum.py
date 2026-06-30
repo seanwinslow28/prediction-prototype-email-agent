@@ -55,7 +55,7 @@ def score_company(org: Organization, universe: list[Organization]) -> MomentumSc
         factors.append(FactorContribution(
             name=name, raw_value=value, normalized=round(norm, 1),
             weight=weight, contribution=round(contribution, 2),
-            evidence=_evidence(name, org),
+            evidence=_evidence(name, org, universe),
         ))
     score = round(min(100.0, max(0.0, sum(f.contribution for f in factors))))
     confidence = "high" if not missing else ("medium" if len(missing) == 1 else "low")
@@ -63,7 +63,7 @@ def score_company(org: Organization, universe: list[Organization]) -> MomentumSc
                          confidence=confidence, missing_inputs=missing)
 
 
-def _evidence(name: str, org: Organization) -> str:
+def _evidence(name: str, org: Organization, universe: list[Organization]) -> str:
     if name == "funding_recency":
         return f"last raised {org.last_funding_type} on {org.last_funding_at.isoformat()}"
     if name == "last_round_size":
@@ -72,5 +72,5 @@ def _evidence(name: str, org: Organization) -> str:
     if name == "headcount_growth":
         return f"headcount {org.headcount_delta_pct:+.0%} over 90d"
     if name == "competitor_density":
-        return "competitive density in its categories"
+        return f"{len(competitors_for(org, universe))} competitors in its categories"
     return name
