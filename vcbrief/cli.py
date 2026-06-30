@@ -7,6 +7,17 @@ from vcbrief.data.mock_source import MockSource
 from vcbrief.email_send import SMTPConfig
 from vcbrief.run import run
 
+_NARRATION_MODEL = "claude-sonnet-4-6"   # narration only; the rubric owns every number
+
+class _AnthropicClient:
+    """Thin wrapper exposing complete(prompt)->str for narrate(). Narration only."""
+    def complete(self, prompt: str) -> str:
+        import anthropic
+        msg = anthropic.Anthropic().messages.create(
+            model=_NARRATION_MODEL, max_tokens=700,
+            messages=[{"role": "user", "content": prompt}])
+        return "".join(b.text for b in msg.content if getattr(b, "type", "") == "text")
+
 def _smtp_from_env() -> SMTPConfig | None:
     keys = ("VCBRIEF_SMTP_HOST", "VCBRIEF_SMTP_PORT", "VCBRIEF_SMTP_USER",
             "VCBRIEF_SMTP_PASS", "VCBRIEF_SMTP_FROM")
@@ -32,7 +43,6 @@ def main(argv: list[str] | None = None) -> int:
     try:
         import anthropic  # noqa: F401
         if os.environ.get("ANTHROPIC_API_KEY"):
-            from vcbrief.narrate import LLMClient  # noqa: F401
             client = _AnthropicClient()
     except Exception:
         client = None
@@ -41,15 +51,6 @@ def main(argv: list[str] | None = None) -> int:
                  smtp=_smtp_from_env())
     print(f"Preview written: {result.preview_path}")
     return 0
-
-class _AnthropicClient:
-    """Thin wrapper so narrate.LLMClient.complete(prompt)->str works. Narration only."""
-    def complete(self, prompt: str) -> str:
-        import anthropic
-        msg = anthropic.Anthropic().messages.create(
-            model="claude-sonnet-4-6", max_tokens=700,
-            messages=[{"role": "user", "content": prompt}])
-        return "".join(b.text for b in msg.content if getattr(b, "type", "") == "text")
 
 if __name__ == "__main__":
     raise SystemExit(main())
