@@ -42,9 +42,12 @@ python -m vcbrief.cli --config config.example.toml --send
 
 For a repeatable one-command demo send, copy `.env.example` → `.env` (gitignored) and paste a
 Gmail App Password into `VCBRIEF_SMTP_PASS`, put a real inbox in `config.local.toml` (gitignored),
-then run `bash bin/send-briefing.sh`. In Claude Code that's wrapped as the `/send-briefing` slash
-command ([.claude/commands/send-briefing.md](.claude/commands/send-briefing.md)). Credentials stay
-out of the repo; the CLI exits cleanly (no traceback) on a refused gate, bad password, or SMTP error.
+then run `bash bin/send-briefing.sh`. In Claude Code that's wrapped as two slash commands: `/send-briefing`
+([.claude/commands/send-briefing.md](.claude/commands/send-briefing.md)) for the live email, and
+`/preview-briefing` ([.claude/commands/preview-briefing.md](.claude/commands/preview-briefing.md))
+to render the HTML and open it in the browser with no email/SMTP — a safe fallback if the network
+is flaky. Credentials stay out of the repo; the CLI exits cleanly (no traceback) on a refused gate,
+bad password, or SMTP error. Append `--fresh` to either to send/show the first-run baseline.
 
 ## How it works (and how it doesn't break)
 
