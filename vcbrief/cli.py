@@ -2,9 +2,10 @@
 from __future__ import annotations
 import argparse, os
 from pathlib import Path
+from smtplib import SMTPException
 from vcbrief.config import load_config, ConfigError
 from vcbrief.data.mock_source import MockSource
-from vcbrief.email_send import SMTPConfig
+from vcbrief.email_send import SMTPConfig, SendRefused
 from vcbrief.snapshot import SnapshotError
 from vcbrief.run import run
 
@@ -54,6 +55,20 @@ def main(argv: list[str] | None = None) -> int:
     except SnapshotError as e:
         # Spec stop-rule: corrupt/unreadable snapshot state halts delivery cleanly.
         print(f"Snapshot error: {e}"); return 3
+    except SendRefused as e:
+        # A send was requested but a gate (creds / recipients) is unmet — refuse cleanly.
+        print(f"Send refused: {e}")
+        print(f"(A preview was still written to {args.preview_dir}/digest_preview.html.)")
+        return 4
+    except SMTPException as e:
+        # The SMTP server rejected the send (bad app password, TLS, connectivity) — clean message.
+        print(f"Email send failed (SMTP): {e}")
+        print("Check your VCBRIEF_SMTP_* settings / Gmail app password in .env. "
+              f"A preview was still written to {args.preview_dir}/digest_preview.html.")
+        return 5
+    if args.send:
+        print(f"Sent: '{result.digest.subject}' to {len(cfg.recipients)} recipient(s): "
+              + ", ".join(str(r) for r in cfg.recipients))
     print(f"Preview written: {result.preview_path}")
     return 0
 
