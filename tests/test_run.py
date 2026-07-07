@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 from vcbrief.config import Config
 from vcbrief.data.mock_source import MockSource
+from vcbrief.email_send import SMTPConfig
 from vcbrief.run import run
 
 def test_end_to_end_renders_a_preview_on_mock_data(tmp_path):
@@ -50,3 +51,22 @@ def test_events_cut_by_cap_surface_next_run_not_swallowed(tmp_path):
 
     r4 = run(cfg, source=src, llm_client=None, send=False, preview_dir=tmp_path, snapshot_path=snap)
     assert r4.digest.sections["new_events"] == []       # nothing repeated
+
+
+def test_send_path_composes_subject_from_fund(tmp_path, monkeypatch):
+    # Style precedent: tests/test_cli.py::test_smtp_failure_halts_cleanly. Stays offline —
+    # the transport is mocked, the three-gate send guard in email_send.py is untouched.
+    captured = {}
+
+    def _fake_send(self, **kw):
+        captured.update(kw)
+    monkeypatch.setattr("vcbrief.email_send._RealSMTP.send", _fake_send)
+
+    cfg = Config(portfolio=["ninjaone", "ramp", "wiz"], recipients=["gp@cedarbridge.vc"],
+                 momentum_threshold=0, fund="Cedarbridge")
+    result = run(cfg, source=MockSource(), llm_client=None, send=True,
+                 preview_dir=tmp_path, snapshot_path=tmp_path / "snap.json",
+                 smtp=SMTPConfig(host="h", port=587, user="u", password="p", sender="f@x.co"))
+
+    assert captured["subject"] == result.digest.subject
+    assert captured["subject"].startswith("Cedarbridge briefing: ")

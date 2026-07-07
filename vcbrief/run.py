@@ -28,7 +28,7 @@ def run(cfg: Config, *, source: DataSource, llm_client, send: bool,
     digest = assemble_digest(orgs=orgs, scores=scores, detection=detection,
                              universe=universe, threshold=cfg.momentum_threshold,
                              max_movers=cfg.max_movers, max_sourcing=cfg.max_sourcing,
-                             max_events=cfg.max_events)
+                             max_events=cfg.max_events, fund=cfg.fund)
     lede = narrate(digest, client=llm_client)
     html = render_html(digest, lede)
     sender = EmailSender()

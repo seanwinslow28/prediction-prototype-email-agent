@@ -2,6 +2,7 @@
 from vcbrief.data.mock_source import MockSource
 from vcbrief.momentum import score_company
 from vcbrief.signals import detect_changes
+from vcbrief.snapshot import Snapshot
 from vcbrief.digest import assemble_digest
 
 def _digest():
@@ -85,6 +86,49 @@ def test_no_overflow_entries_when_caps_are_generous():
     d = assemble_digest(orgs=orgs, scores=scores, detection=det, universe=uni, threshold=0,
                          max_movers=50, max_sourcing=50, max_events=50)
     assert d.overflow == {}
+
+
+def test_subject_baseline_state():
+    src = MockSource(); uni = src.all_organizations()
+    orgs = src.organizations(["ninjaone", "ramp", "wiz"])
+    scores = {o.permalink: score_company(o, uni) for o in orgs}
+    det = detect_changes(prev=None, orgs=orgs)                  # is_baseline
+    d = assemble_digest(orgs=orgs, scores=scores, detection=det, universe=uni, threshold=0,
+                         fund="Cedarbridge")
+    assert d.subject == "Cedarbridge briefing: baseline established"
+
+
+def test_subject_exception_state():
+    src = MockSource(); uni = src.all_organizations()
+    orgs = src.organizations(["ninjaone", "ramp", "wiz", "anthropic", "deel"])
+    scores = {o.permalink: score_company(o, uni) for o in orgs}
+    base = detect_changes(prev=None, orgs=orgs)
+    det = detect_changes(prev=Snapshot.from_detection(orgs, base), orgs=orgs)   # non-baseline
+    d = assemble_digest(orgs=orgs, scores=scores, detection=det, universe=uni, threshold=50,
+                         fund="Cedarbridge")
+    assert d.subject == "Cedarbridge briefing: 4 moving · NinjaOne needs a look"
+
+
+def test_subject_no_exception_state():
+    src = MockSource(); uni = src.all_organizations()
+    orgs = src.organizations(["ramp", "wiz", "anthropic"])       # none are attention movers
+    scores = {o.permalink: score_company(o, uni) for o in orgs}
+    base = detect_changes(prev=None, orgs=orgs)
+    det = detect_changes(prev=Snapshot.from_detection(orgs, base), orgs=orgs)
+    d = assemble_digest(orgs=orgs, scores=scores, detection=det, universe=uni, threshold=50,
+                         fund="Cedarbridge")
+    assert d.subject == "Cedarbridge briefing: 3 moving"
+
+
+def test_subject_nothing_new_state():
+    src = MockSource(); uni = src.all_organizations()
+    orgs = src.organizations(["ninjaone", "ramp", "wiz"])
+    scores = {o.permalink: score_company(o, uni) for o in orgs}
+    base = detect_changes(prev=None, orgs=orgs)
+    det = detect_changes(prev=Snapshot.from_detection(orgs, base), orgs=orgs)
+    d = assemble_digest(orgs=orgs, scores=scores, detection=det, universe=uni, threshold=101,
+                         fund="Cedarbridge")
+    assert d.subject == "Cedarbridge briefing: no notable movement"
 
 
 def test_sourcing_leads_threshold_and_cap():

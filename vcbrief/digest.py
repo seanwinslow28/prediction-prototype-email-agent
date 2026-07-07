@@ -7,6 +7,10 @@ from vcbrief.derive import competitors_for
 from vcbrief.prescribe import prescribe, sourcing_leads
 from vcbrief.signals import Detection
 
+def _attention(m: dict) -> bool:
+    """A rendered mover that needs a human look: overridden action or unreliable trust."""
+    return m["action"] == "intervene" or m["trust"] == "verify"
+
 class GlanceCounts(BaseModel):
     movers_count: int = 0
     attention_count: int = 0
@@ -29,7 +33,8 @@ class Digest(BaseModel):
 
 def assemble_digest(*, orgs: list[Organization], scores: dict[str, MomentumScore],
                     detection: Detection, universe: list[Organization], threshold: int,
-                    max_movers: int = 5, max_sourcing: int = 3, max_events: int = 8) -> Digest:
+                    max_movers: int = 5, max_sourcing: int = 3, max_events: int = 8,
+                    fund: str = "Your fund") -> Digest:
     movers_all = []
     for o in sorted(orgs, key=lambda x: scores[x.permalink].score, reverse=True):
         ms = scores[o.permalink]
@@ -69,14 +74,20 @@ def assemble_digest(*, orgs: list[Organization], scores: dict[str, MomentumScore
             "score": sc.score, "action_label": rx.action_label, "rationale": rx.rationale,
             "trust": rx.trust, "trust_label": rx.trust_label, "trust_why": rx.trust_why,
         })
-    n_hot = len(movers)
-    subject = (f"{n_hot} portfolio compan{'y' if n_hot == 1 else 'ies'} moving"
-               + (f" · {len(events)} new event{'s' if len(events) != 1 else ''}" if events else ""))
     glance = GlanceCounts(
         movers_count=len(movers),
-        attention_count=sum(1 for m in movers if m["action"] == "intervene" or m["trust"] == "verify"),
+        attention_count=sum(1 for m in movers if _attention(m)),
         sourcing_count=len(leads),
     )
+    if detection.is_baseline:
+        subject = f"{fund} briefing: baseline established"
+    elif glance.movers_count == 0:
+        subject = f"{fund} briefing: no notable movement"
+    elif glance.attention_count >= 1:
+        exception_name = next(m["name"] for m in movers if _attention(m))   # highest-scored; movers is score-sorted
+        subject = f"{fund} briefing: {glance.movers_count} moving · {exception_name} needs a look"
+    else:
+        subject = f"{fund} briefing: {glance.movers_count} moving"
     overflow = {}
     if len(movers_all) > len(movers):
         overflow["momentum_movers"] = len(movers_all) - len(movers)

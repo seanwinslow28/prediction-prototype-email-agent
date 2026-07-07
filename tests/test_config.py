@@ -42,3 +42,14 @@ def test_non_utf8_file_is_rejected_cleanly(tmp_path):
     p = tmp_path / "c.toml"; p.write_bytes(b"\xff\xfeportfolio")
     with pytest.raises(ConfigError):
         load_config(p)
+
+def test_fund_defaults_to_your_fund(tmp_path):
+    p = tmp_path / "c.toml"; p.write_text(GOOD)
+    cfg = load_config(p)
+    assert cfg.fund == "Your fund"
+
+def test_empty_fund_is_rejected(tmp_path):
+    p = tmp_path / "c.toml"
+    p.write_text('portfolio = ["acme"]\nrecipients = ["a@b.co"]\nfund = ""\n')
+    with pytest.raises(ConfigError):
+        load_config(p)
