@@ -25,6 +25,7 @@ the seam to the two sibling prototypes in this "trust engine" family, the
 [Eval Harness](https://github.com/seanwinslow28/crunchbase-eval-harness): here it is evidence quality
 on synthetic data; in production it is the Harness's per-segment hit-rate.
 
+**Requires Python 3.11+**
 ```bash
 python -m venv .venv && . .venv/bin/activate
 pip install -e ".[dev]"
