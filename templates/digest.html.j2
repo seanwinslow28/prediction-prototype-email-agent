@@ -9,19 +9,57 @@
  .conf-high{color:#0b7a55}.conf-medium{color:#3552c4}.conf-low{color:#b3471d}
  .why{color:#60788c;font-size:13px;margin:6px 0 0;padding-left:18px}
  .sec{margin-top:24px}.evt{font-size:14px;margin:6px 0}
+ .chip{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;margin-right:6px;vertical-align:middle}
+ .act{background:#eef4ff;color:#146aff}
+ .tr-reliable{background:#e7f5ef;color:#0b7a55}
+ .tr-directional{background:#eceefb;color:#3552c4}
+ .tr-verify{background:#fbeee7;color:#b3471d}
+ .rx{font-size:13px;color:#212b36;margin:10px 0 0}
+ .trust-why{font-size:12px;color:#60788c;margin:3px 0 0}
+ .glance{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 12px}
+ .g-chip{display:inline-block;font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px;background:#eef4ff;color:#146aff}
+ .g-warn{background:#fbeee7;color:#b3471d}
+ .g-src{background:#e7f5ef;color:#0b7a55}
+ .lede{font-size:14.5px;line-height:1.55;color:#212b36;margin:0;max-width:58ch}
+ .overflow{color:#60788c;font-size:12px;margin:6px 0 0}
 </style></head><body><div class="wrap">
  <h1>{{ d.subject }}</h1>
- <p style="white-space:pre-line;font-size:14px">{{ narrative }}</p>
+ <div class="glance">
+   <span class="g-chip">{{ d.glance.movers_count }} momentum mover{{ '' if d.glance.movers_count == 1 else 's' }}</span>
+   {% if d.glance.attention_count %}<span class="g-chip g-warn">{{ d.glance.attention_count }} need{{ 's' if d.glance.attention_count == 1 else '' }} a look</span>{% endif %}
+   {% if d.glance.sourcing_count %}<span class="g-chip g-src">{{ d.glance.sourcing_count }} sourcing lead{{ '' if d.glance.sourcing_count == 1 else 's' }}</span>{% endif %}
+ </div>
+ <p class="lede">{{ lede.compounding }}{% if lede.exception %} <strong>{{ lede.exception }}</strong>{% endif %}{% if lede.off_portfolio %} {{ lede.off_portfolio }}{% endif %}</p>
  {% if d.sections.momentum_movers %}<div class="sec"><h2>Momentum movers</h2>
  {% for m in d.sections.momentum_movers %}
    <div class="mover"><span class="score">{{ m.score }}</span>
      <span class="conf-{{ m.confidence }}"> &middot; {{ m.confidence }} confidence</span>
      <strong> {{ m.name }}</strong>
      <ul class="why">{% for w in m.why %}<li>{{ w }}</li>{% endfor %}</ul>
-   </div>{% endfor %}</div>{% endif %}
+     {% if m.action_label %}
+     <p class="rx"><span class="chip act">{{ m.action_label }}</span>{{ m.rationale }}</p>
+     <p class="trust-why"><span class="chip tr-{{ m.trust }}">{{ m.trust_label }}</span>{{ m.trust_why }}</p>
+     {% endif %}
+   </div>{% endfor %}
+ {% if "momentum_movers" in d.overflow %}<p class="overflow">+{{ d.overflow.momentum_movers }} more above threshold.</p>{% endif %}
+ </div>{% endif %}
  {% if d.sections.new_events %}<div class="sec"><h2>New events</h2>
-   {% for e in d.sections.new_events %}<div class="evt">{{ e.summary }}</div>{% endfor %}</div>{% endif %}
+   {% for e in d.sections.new_events %}<div class="evt">{{ e.summary }}</div>{% endfor %}
+ {% if "new_events" in d.overflow %}<p class="overflow">+{{ d.overflow.new_events }} more new events, held for next briefing.</p>{% endif %}
+ </div>{% endif %}
+ {% if d.sections.sourcing_leads %}<div class="sec"><h2>Sourcing leads</h2>
+   {% for s in d.sections.sourcing_leads %}
+   <div class="mover"><span class="score">{{ s.score }}</span>
+     <strong> {{ s.name }}</strong>
+     <span class="chip act">{{ s.action_label }}</span><span class="chip tr-{{ s.trust }}">{{ s.trust_label }}</span>
+     <p class="rx">{{ s.rationale }}</p>
+     <p class="trust-why">{{ s.trust_why }}</p>
+   </div>{% endfor %}
+ {% if "sourcing_leads" in d.overflow %}<p class="overflow">+{{ d.overflow.sourcing_leads }} more above threshold.</p>{% endif %}
+ </div>{% endif %}
  {% if d.sections.competitive_watch %}<div class="sec"><h2>Competitive watch</h2>
    {% for c in d.sections.competitive_watch %}<div class="evt">{{ c.name }} &mdash; {{ c.categories|join(", ") }}</div>{% endfor %}</div>{% endif %}
- <p style="color:#9aa7b2;font-size:11px;margin-top:24px">Synthetic, illustrative data. Momentum is a transparent v0 rubric &mdash; see the intent spec.</p>
+ {% if d.sections.market_pulse %}<div class="sec"><h2>Market pulse</h2>
+   {% for mp in d.sections.market_pulse %}<div class="evt">{{ mp.market }} &middot; {{ mp.portfolio_count }} portfolio {{ 'company' if mp.portfolio_count == 1 else 'companies' }}</div>{% endfor %}</div>{% endif %}
+ <p style="color:#9aa7b2;font-size:11px;margin-top:24px">Synthetic, illustrative data. Momentum is a transparent v0 rubric &mdash; see the intent spec. Calibration here is evidence quality; in production it is the Eval Harness hit-rate.</p>
 </div></body></html>

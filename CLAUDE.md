@@ -20,7 +20,12 @@ Platforms) panel.
 - Run from repo root: `pytest -q`.
 
 ## Current state
-Skeleton: `vcbrief/models.py` + `vcbrief/data/` + the fixture are real (smoke test green). Every other
-`vcbrief/*.py` is a typed stub raising `NotImplementedError("Build per docs/03-implementation-plan.md Task N")`.
-Build them in order: 1 models (done) -> 2 config -> 3 data (done) -> 4 derive -> 5 momentum -> 6 signals/snapshot
--> 7 digest -> 8 narrate -> 9 render -> 10 email -> 11 wire -> 12 README.
+V1 complete — the full P0 vertical slice is built and green (`pytest -q`, offline). All of `vcbrief/*.py`
+is implemented: models, config, the read-only `DataSource` seam, `derive`, the momentum rubric,
+signals + snapshot dedupe, digest assembly, LLM narration behind a fabrication validator, HTML render,
+and the three-gate guarded send, wired end-to-end behind the CLI.
+
+On top of that P0 sits the **Action + Calibration** layer (`vcbrief/prescribe.py`, `docs/08-followup-action-calibration.md`):
+each flagged company carries a recommended action (double down / intervene / source) and a calibration
+read (reliable / directional / verify). It is pure and deterministic — the rubric still owns every number,
+the LLM still only narrates. This is the follow-up upgrade; the deferred V2 is listed in `docs/08`.

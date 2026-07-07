@@ -8,19 +8,28 @@ never a raw data dump. Synthetic, illustrative data only.
 Built **spec-first** to prove a point: you plan an agent like this, you don't vibe-code it,
 so it doesn't break. The full story is in [`docs/`](./docs).
 
-## Status: walking skeleton complete
+## Status: V1 complete, plus a follow-up upgrade
 
-The full P0 vertical slice is **built and green** — typed Crunchbase-shaped models, a read-only
+The full P0 vertical slice is built and green: typed Crunchbase-shaped models, a read-only
 `DataSource` seam over a 12-company seeded fixture (Cedarbridge Ventures), the transparent
-momentum rubric, snapshot-diff signal dedupe, digest assembly, LLM narration with a fabrication
-validator, HTML render, and a three-gate guarded send — wired end-to-end behind a CLI. Built
+momentum rubric, snapshot-diff signal dedupe, digest assembly, LLM narration behind a fabrication
+validator, HTML render, and a three-gate guarded send, wired end-to-end behind a CLI. Built
 test-first from [`docs/03-implementation-plan.md`](./docs/03-implementation-plan.md); the suite
 runs fully offline (no network, no API key).
 
+On top of P0 sits the **Action + Calibration** layer ([`docs/08-followup-action-calibration.md`](./docs/08-followup-action-calibration.md)):
+every flagged company now carries a recommended action (double down / intervene / source) and a
+calibration read (reliable / directional / verify) of how much to trust it. That calibration read is
+the seam to the two sibling prototypes in this "trust engine" family, the
+[Prediction Trust Card](https://github.com/seanwinslow28/crunchbase-trust-card) and the
+[Eval Harness](https://github.com/seanwinslow28/crunchbase-eval-harness): here it is evidence quality
+on synthetic data; in production it is the Harness's per-segment hit-rate.
+
+**Requires Python 3.11+**
 ```bash
 python -m venv .venv && . .venv/bin/activate
 pip install -e ".[dev]"
-pytest -q                       # full suite green (40 tests, offline)
+pytest -q                       # full suite green (83 tests, offline)
 ```
 
 Generate a briefing preview from the demo config:
@@ -61,6 +70,8 @@ bad password, or SMTP error. Append `--fresh` to either to send/show the first-r
 - **No noise** — snapshot-diff dedupe means a signal never appears in two briefings.
 - **Guarded send** — the digest renders to an HTML preview by default; a real email requires
   `--send` **and** SMTP creds **and** a non-empty recipient list, or it refuses cleanly.
+- **Action + Calibration** — each flag carries a recommended move (double down / intervene / source)
+  and a "how much to trust this" read, computed in `prescribe.py`, never by the LLM. See [`docs/08`](./docs/08-followup-action-calibration.md).
 - **The intent spec cleared an audit gate** ([`docs/02b-intent-audit.md`](./docs/02b-intent-audit.md),
   25/25) before any of this was planned.
 
@@ -72,3 +83,4 @@ bad password, or SMTP error. Append `--fresh` to either to send/show the first-r
 | `docs/01-prd.md` (+ `01b-prd-red-team.md`) | Product requirements + the red-team that hardened them |
 | `docs/02-intent-spec.md` (+ `02b-intent-audit.md`) | The 25/25 audited intent spec — the contract |
 | `docs/03-implementation-plan.md` | The test-first build plan (execute this in Claude Code) |
+| `docs/08-followup-action-calibration.md` | The follow-up upgrade: what I added, why, and the prioritized V2 |

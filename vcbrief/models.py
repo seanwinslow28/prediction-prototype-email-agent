@@ -82,3 +82,23 @@ class MomentumScore(BaseModel):
     factors: list[FactorContribution]
     confidence: Literal["low", "medium", "high"]
     missing_inputs: list[str] = Field(default_factory=list)
+
+
+# --- Action + Calibration layer (docs/08-followup-action-calibration.md) ---
+Action = Literal["double_down", "intervene", "source"]
+Trust = Literal["reliable", "directional", "verify"]
+
+
+class Prescription(BaseModel):
+    """The 'so what' next to a flag: a recommended move and how much to trust it.
+
+    Computed in plain Python (prescribe.py) — the LLM never authors it. The trust tier is
+    evidence quality on synthetic data; in production it is the Eval Harness's per-segment
+    hit-rate and the Trust Card's calibration state. The label is the seam.
+    """
+    action: Action
+    action_label: str       # human label: "Double down" / "Intervene" / "Source"
+    rationale: str          # one line, word-only (no invented numerals)
+    trust: Trust
+    trust_label: str        # "Reliable" / "Directional" / "Verify"
+    trust_why: str          # why this calibration tier
