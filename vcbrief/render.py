@@ -15,6 +15,6 @@ _ENV = Environment(
 
 
 def render_html(digest: Digest, lede: Lede) -> str:
-    # narrative=lede.text() keeps today's {{ narrative }} template working; lede=lede lets
-    # a later template task switch to the 3-part structure (bolding the exception sentence).
-    return _ENV.get_template("digest.html.j2").render(d=digest, narrative=lede.text(), lede=lede)
+    # lede is rendered as its 3-part structure (compounding / bolded exception / off_portfolio)
+    # by the template, not as a flattened narrative string.
+    return _ENV.get_template("digest.html.j2").render(d=digest, lede=lede)
