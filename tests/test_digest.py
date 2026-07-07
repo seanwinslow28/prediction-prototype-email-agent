@@ -28,3 +28,20 @@ def test_computed_facts_include_every_score():
     d = _digest()
     facts = d.computed_facts()
     assert any(str(mover["score"]) in facts for mover in d.sections["momentum_movers"]) or d.sections["momentum_movers"] == []
+
+
+def test_movers_carry_action_and_calibration():
+    d = _digest()
+    assert d.sections["momentum_movers"], "threshold=0 should surface movers"
+    for m in d.sections["momentum_movers"]:
+        assert m["action"] in {"double_down", "intervene", "source"}
+        assert m["trust"] in {"reliable", "directional", "verify"}
+        assert m["action_label"] and m["rationale"] and m["trust_label"] and m["trust_why"]
+
+
+def test_sourcing_leads_present_and_never_in_portfolio():
+    d = _digest()                                  # portfolio = ninjaone, ramp, wiz
+    portfolio = {"ninjaone", "ramp", "wiz"}
+    leads = d.sections["sourcing_leads"]
+    assert all(s["company_id"] not in portfolio for s in leads)
+    assert all(s["action_label"] == "Source" for s in leads)

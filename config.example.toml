@@ -2,4 +2,7 @@
 portfolio = ["ninjaone", "ramp", "wiz", "anthropic", "deel"]
 recipients = ["gp@cedarbridge.vc", "analyst@cedarbridge.vc"]
 exclude = []
-momentum_threshold = 60
+# 50 surfaces the full calibration range in the demo — three healthy "double down" flags
+# (reliable/directional) plus NinjaOne, which looks hot but is contracting: "intervene, verify".
+# Deel (score 17) still stays correctly suppressed. Calibrate, don't suppress.
+momentum_threshold = 50
