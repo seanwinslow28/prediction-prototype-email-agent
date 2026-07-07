@@ -29,8 +29,8 @@ def run(cfg: Config, *, source: DataSource, llm_client, send: bool,
                              universe=universe, threshold=cfg.momentum_threshold,
                              max_movers=cfg.max_movers, max_sourcing=cfg.max_sourcing,
                              max_events=cfg.max_events)
-    narrative = narrate(digest, client=llm_client)
-    html = render_html(digest, narrative)
+    lede = narrate(digest, client=llm_client)
+    html = render_html(digest, lede)
     sender = EmailSender()
     preview = sender.deliver(html=html, subject=digest.subject,
                              recipients=[str(r) for r in cfg.recipients],
