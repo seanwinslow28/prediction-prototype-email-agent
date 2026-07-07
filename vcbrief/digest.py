@@ -7,10 +7,16 @@ from vcbrief.derive import competitors_for
 from vcbrief.prescribe import prescribe, sourcing_leads
 from vcbrief.signals import Detection
 
+class GlanceCounts(BaseModel):
+    movers_count: int = 0
+    attention_count: int = 0
+    sourcing_count: int = 0
+
 class Digest(BaseModel):
     subject: str
     is_baseline: bool
     sections: dict[str, list[dict]]
+    glance: GlanceCounts = GlanceCounts()
 
     def computed_facts(self) -> set[str]:
         """Every numeric token the digest asserts — the allow-list the narrative must stay within."""
@@ -56,7 +62,12 @@ def assemble_digest(*, orgs: list[Organization], scores: dict[str, MomentumScore
     n_hot = len(movers)
     subject = (f"{n_hot} portfolio compan{'y' if n_hot == 1 else 'ies'} moving"
                + (f" · {len(events)} new event{'s' if len(events) != 1 else ''}" if events else ""))
+    glance = GlanceCounts(
+        movers_count=len(movers),
+        attention_count=sum(1 for m in movers if m["action"] == "intervene" or m["trust"] == "verify"),
+        sourcing_count=len(leads),
+    )
     return Digest(subject=subject, is_baseline=detection.is_baseline, sections={
         "momentum_movers": movers, "new_events": events,
         "competitive_watch": watch_unique, "sourcing_leads": leads, "market_pulse": pulse,
-    })
+    }, glance=glance)

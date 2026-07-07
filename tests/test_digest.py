@@ -45,3 +45,14 @@ def test_sourcing_leads_present_and_never_in_portfolio():
     leads = d.sections["sourcing_leads"]
     assert all(s["company_id"] not in portfolio for s in leads)
     assert all(s["action_label"] == "Source" for s in leads)
+
+
+def test_glance_counts():
+    src = MockSource(); uni = src.all_organizations()
+    orgs = src.organizations(["ninjaone", "ramp", "wiz", "anthropic", "deel"])
+    scores = {o.permalink: score_company(o, uni) for o in orgs}
+    det = detect_changes(prev=None, orgs=orgs)
+    d = assemble_digest(orgs=orgs, scores=scores, detection=det, universe=uni, threshold=50)
+    assert d.glance.movers_count == 4        # anthropic 77, wiz 64, ramp 60, ninjaone 51; deel 17 gated
+    assert d.glance.attention_count == 1     # ninjaone: action=intervene AND trust=verify
+    assert d.glance.sourcing_count == 2      # openai 81, arctic-wolf 60 (sourcing_leads limit=2 today)
