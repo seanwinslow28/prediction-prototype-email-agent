@@ -41,11 +41,11 @@
      <p class="trust-why"><span class="chip tr-{{ m.trust }}">{{ m.trust_label }}</span>{{ m.trust_why }}</p>
      {% endif %}
    </div>{% endfor %}
- {% if "momentum_movers" in d.overflow %}<p class="overflow">+{{ d.overflow.momentum_movers }} more above threshold, held for next briefing.</p>{% endif %}
+ {% if "momentum_movers" in d.overflow %}<p class="overflow">+{{ d.overflow.momentum_movers }} more above threshold.</p>{% endif %}
  </div>{% endif %}
  {% if d.sections.new_events %}<div class="sec"><h2>New events</h2>
    {% for e in d.sections.new_events %}<div class="evt">{{ e.summary }}</div>{% endfor %}
- {% if "new_events" in d.overflow %}<p class="overflow">+{{ d.overflow.new_events }} more above threshold, held for next briefing.</p>{% endif %}
+ {% if "new_events" in d.overflow %}<p class="overflow">+{{ d.overflow.new_events }} more new events, held for next briefing.</p>{% endif %}
  </div>{% endif %}
  {% if d.sections.sourcing_leads %}<div class="sec"><h2>Sourcing leads</h2>
    {% for s in d.sections.sourcing_leads %}
@@ -55,7 +55,7 @@
      <p class="rx">{{ s.rationale }}</p>
      <p class="trust-why">{{ s.trust_why }}</p>
    </div>{% endfor %}
- {% if "sourcing_leads" in d.overflow %}<p class="overflow">+{{ d.overflow.sourcing_leads }} more above threshold, held for next briefing.</p>{% endif %}
+ {% if "sourcing_leads" in d.overflow %}<p class="overflow">+{{ d.overflow.sourcing_leads }} more above threshold.</p>{% endif %}
  </div>{% endif %}
  {% if d.sections.competitive_watch %}<div class="sec"><h2>Competitive watch</h2>
    {% for c in d.sections.competitive_watch %}<div class="evt">{{ c.name }} &mdash; {{ c.categories|join(", ") }}</div>{% endfor %}</div>{% endif %}

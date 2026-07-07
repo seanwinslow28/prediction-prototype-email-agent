@@ -29,7 +29,7 @@ on synthetic data; in production it is the Harness's per-segment hit-rate.
 ```bash
 python -m venv .venv && . .venv/bin/activate
 pip install -e ".[dev]"
-pytest -q                       # full suite green (54 tests, offline)
+pytest -q                       # full suite green (83 tests, offline)
 ```
 
 Generate a briefing preview from the demo config:

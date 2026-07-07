@@ -24,7 +24,10 @@ def test_narrate_falls_back_to_template_when_no_client():
     assert out == template_narrative(d)
 
 def test_narrate_falls_back_when_llm_fabricates():
-    d = Digest(subject="s", is_baseline=False, sections={"momentum_movers": [{"name": "Acme", "score": 70, "confidence": "high", "why": ["x (+10 pts)"]}], "new_events": [], "competitive_watch": [], "market_pulse": []})
+    # action/trust are non-attention values (matches the prior m.get(...) None defaults'
+    # grouping) — is_attention() now requires these keys, per the real Digest contract
+    # every assemble_digest()-built mover always carries.
+    d = Digest(subject="s", is_baseline=False, sections={"momentum_movers": [{"name": "Acme", "score": 70, "confidence": "high", "why": ["x (+10 pts)"], "action": "double_down", "trust": "reliable"}], "new_events": [], "competitive_watch": [], "market_pulse": []})
     class FabricatingClient:
         def complete(self, prompt: str) -> str:
             return json.dumps({"compounding": "Acme is up 999% with $50B in revenue.", "exception": "", "off_portfolio": ""})
@@ -83,6 +86,34 @@ def test_narrate_llm_numeral_falls_back_to_template():
         def complete(self, prompt: str) -> str:
             return json.dumps({"compounding": "Acme is up 12% today.", "exception": "", "off_portfolio": ""})
     lede = narrate(d, client=FakeClient())
+    assert lede == template_narrative(d)
+
+
+def test_narrate_llm_numeral_falls_back_to_template_on_baseline():
+    """The digit gate must apply on the baseline path too — there is no reason an
+    LLM-authored baseline lede may contain numerals. The digit here ("12") is deliberately
+    a real computed fact (score + why-pts) so the fabrication validator alone would pass it,
+    isolating the digit-gate's own baseline behavior."""
+    d = Digest(subject="s", is_baseline=True, sections={
+        "momentum_movers": [{"name": "Acme", "score": 12, "confidence": "high", "why": ["x (+12 pts)"]}],
+        "new_events": [], "competitive_watch": [], "market_pulse": []})
+
+    class FakeClient:
+        def complete(self, prompt: str) -> str:
+            return json.dumps({"compounding": "Acme scored 12 this cycle.", "exception": "", "off_portfolio": ""})
+    lede = narrate(d, client=FakeClient())
+    assert lede == template_narrative(d)
+
+
+def test_narrate_blank_llm_lede_falls_back_to_template():
+    """An empty-but-valid LLM reply ({}) passes key/type validation, the fabrication
+    validator, and the digit gate vacuously — it must still not silently return a blank lede."""
+    d = _five_company_digest()
+
+    class BlankClient:
+        def complete(self, prompt: str) -> str:
+            return "{}"
+    lede = narrate(d, client=BlankClient())
     assert lede == template_narrative(d)
 
 

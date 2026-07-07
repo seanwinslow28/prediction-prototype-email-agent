@@ -10,7 +10,7 @@ import json
 import re
 from typing import Protocol
 from pydantic import BaseModel
-from vcbrief.digest import Digest
+from vcbrief.digest import Digest, is_attention
 
 
 class LLMClient(Protocol):
@@ -89,7 +89,7 @@ def template_narrative(d: Digest) -> Lede:
     movers = d.sections.get("momentum_movers", [])
     attention, compounding_movers = [], []
     for m in movers:
-        target = attention if (m.get("action") == "intervene" or m.get("trust") == "verify") else compounding_movers
+        target = attention if is_attention(m) else compounding_movers
         target.append(m)
     compounding = _compounding_sentence([m["name"] for m in compounding_movers])
     exception = _exception_sentence(attention[0]) if attention else ""
@@ -129,6 +129,8 @@ def narrate(d: Digest, *, client: LLMClient | None) -> Lede:
         return template_narrative(d)
     if not has_no_fabricated_numbers(lede.text(), d.computed_facts()):
         return template_narrative(d)
-    if not d.is_baseline and re.search(r"\d", lede.text()):
+    if re.search(r"\d", lede.text()):
+        return template_narrative(d)
+    if not lede.text().strip():  # empty output is not a narration
         return template_narrative(d)
     return lede

@@ -91,16 +91,30 @@ def test_render_lede_stays_escaped():
 
 
 def test_render_overflow_line_present_when_truncated():
+    """Movers/sourcing overflow are recomputed every run — nothing is 'held'; only
+    new_events (snapshot-tracked, dedupe-guarded) genuinely carries over to next briefing."""
     d = _empty_digest(glance=GlanceCounts(movers_count=1), overflow={"momentum_movers": 3},
                        sections={"momentum_movers": [{"name": "A", "company_id": "a", "score": 50,
                                                        "confidence": "high", "why": []}],
                                  "new_events": [], "competitive_watch": [],
                                  "sourcing_leads": [], "market_pulse": []})
     html = render_html(d, Lede(compounding="A is compounding."))
-    assert "+3 more above threshold, held for next briefing." in html
+    assert "+3 more above threshold." in html
+    assert "held for next briefing" not in html
+
+
+def test_render_events_overflow_line_says_held_for_next_briefing():
+    d = _empty_digest(glance=GlanceCounts(movers_count=0), overflow={"new_events": 2},
+                       sections={"momentum_movers": [], "new_events": [
+                           {"company_id": "a", "kind": "round", "summary": "A raised."}],
+                                 "competitive_watch": [], "sourcing_leads": [], "market_pulse": []})
+    html = render_html(d, Lede(compounding="Nothing moving."))
+    assert "+2 more new events, held for next briefing." in html
+    assert "above threshold" not in html
 
 
 def test_render_no_overflow_line_when_nothing_truncated():
     d = _empty_digest(glance=GlanceCounts(movers_count=0), overflow={})
     html = render_html(d, Lede(compounding="Nothing moving."))
     assert "more above threshold" not in html
+    assert "held for next briefing" not in html

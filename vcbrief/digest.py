@@ -7,7 +7,7 @@ from vcbrief.derive import competitors_for
 from vcbrief.prescribe import prescribe, sourcing_leads
 from vcbrief.signals import Detection
 
-def _attention(m: dict) -> bool:
+def is_attention(m: dict) -> bool:
     """A rendered mover that needs a human look: overridden action or unreliable trust."""
     return m["action"] == "intervene" or m["trust"] == "verify"
 
@@ -76,7 +76,7 @@ def assemble_digest(*, orgs: list[Organization], scores: dict[str, MomentumScore
         })
     glance = GlanceCounts(
         movers_count=len(movers),
-        attention_count=sum(1 for m in movers if _attention(m)),
+        attention_count=sum(1 for m in movers if is_attention(m)),
         sourcing_count=len(leads),
     )
     if detection.is_baseline:
@@ -84,7 +84,7 @@ def assemble_digest(*, orgs: list[Organization], scores: dict[str, MomentumScore
     elif glance.movers_count == 0:
         subject = f"{fund} briefing: no notable movement"
     elif glance.attention_count >= 1:
-        exception_name = next(m["name"] for m in movers if _attention(m))   # highest-scored; movers is score-sorted
+        exception_name = next(m["name"] for m in movers if is_attention(m))   # highest-scored; movers is score-sorted
         subject = f"{fund} briefing: {glance.movers_count} moving · {exception_name} needs a look"
     else:
         subject = f"{fund} briefing: {glance.movers_count} moving"
