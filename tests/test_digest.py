@@ -52,7 +52,51 @@ def test_glance_counts():
     orgs = src.organizations(["ninjaone", "ramp", "wiz", "anthropic", "deel"])
     scores = {o.permalink: score_company(o, uni) for o in orgs}
     det = detect_changes(prev=None, orgs=orgs)
-    d = assemble_digest(orgs=orgs, scores=scores, detection=det, universe=uni, threshold=50)
+    d = assemble_digest(orgs=orgs, scores=scores, detection=det, universe=uni, threshold=50, max_sourcing=2)
     assert d.glance.movers_count == 4        # anthropic 77, wiz 64, ramp 60, ninjaone 51; deel 17 gated
     assert d.glance.attention_count == 1     # ninjaone: action=intervene AND trust=verify
-    assert d.glance.sourcing_count == 2      # openai 81, arctic-wolf 60 (sourcing_leads limit=2 today)
+    assert d.glance.sourcing_count == 2      # openai 81, arctic-wolf 60 (max_sourcing=2)
+
+
+def test_movers_cap_respected_keeps_highest_scores():
+    src = MockSource(); uni = src.all_organizations()
+    orgs = src.organizations(["ninjaone", "ramp", "wiz", "anthropic", "deel"])
+    scores = {o.permalink: score_company(o, uni) for o in orgs}
+    det = detect_changes(prev=None, orgs=orgs)
+    d = assemble_digest(orgs=orgs, scores=scores, detection=det, universe=uni, threshold=0, max_movers=2)
+    assert [m["company_id"] for m in d.sections["momentum_movers"]] == ["anthropic", "wiz"]
+    assert d.overflow["momentum_movers"] == 3
+
+
+def test_glance_reflects_rendered_movers_not_precap():
+    src = MockSource(); uni = src.all_organizations()
+    orgs = src.organizations(["ninjaone", "ramp", "wiz", "anthropic", "deel"])
+    scores = {o.permalink: score_company(o, uni) for o in orgs}
+    det = detect_changes(prev=None, orgs=orgs)
+    d = assemble_digest(orgs=orgs, scores=scores, detection=det, universe=uni, threshold=0, max_movers=2)
+    assert d.glance.movers_count == 2
+
+
+def test_no_overflow_entries_when_caps_are_generous():
+    src = MockSource(); uni = src.all_organizations()
+    orgs = src.organizations(["ninjaone", "ramp", "wiz"])
+    scores = {o.permalink: score_company(o, uni) for o in orgs}
+    det = detect_changes(prev=None, orgs=orgs)
+    d = assemble_digest(orgs=orgs, scores=scores, detection=det, universe=uni, threshold=0,
+                         max_movers=50, max_sourcing=50, max_events=50)
+    assert d.overflow == {}
+
+
+def test_sourcing_leads_threshold_and_cap():
+    src = MockSource(); uni = src.all_organizations()
+    orgs = src.organizations(["ninjaone", "ramp", "wiz", "anthropic", "deel"])
+    scores = {o.permalink: score_company(o, uni) for o in orgs}
+    det = detect_changes(prev=None, orgs=orgs)
+
+    d2 = assemble_digest(orgs=orgs, scores=scores, detection=det, universe=uni, threshold=50, max_sourcing=2)
+    assert [l["company_id"] for l in d2.sections["sourcing_leads"]] == ["openai", "arctic-wolf"]
+    assert d2.glance.sourcing_count == 2
+
+    d3 = assemble_digest(orgs=orgs, scores=scores, detection=det, universe=uni, threshold=50, max_sourcing=3)
+    assert [l["company_id"] for l in d3.sections["sourcing_leads"]] == ["openai", "arctic-wolf", "cohere"]
+    assert d3.glance.sourcing_count == 3

@@ -52,8 +52,10 @@ def prescribe(org: Organization, score: MomentumScore, *, is_portfolio: bool) ->
 
 
 def sourcing_leads(portfolio: list[Organization], universe: list[Organization], *,
-                   limit: int = 2) -> list[tuple[Organization, MomentumScore]]:
-    """Highest-momentum companies adjacent to the portfolio that the fund doesn't own yet."""
+                   limit: int | None = 2) -> list[tuple[Organization, MomentumScore]]:
+    """Highest-momentum companies adjacent to the portfolio that the fund doesn't own yet.
+    limit=None returns every candidate, score-sorted — callers that own their own
+    threshold + cap (e.g. digest.py) pass None so section truncation has one owner."""
     from vcbrief.momentum import score_company   # local import avoids a module cycle
     held = {o.permalink for o in portfolio}
     portfolio_cats = {c for o in portfolio for c in o.categories}
@@ -61,4 +63,4 @@ def sourcing_leads(portfolio: list[Organization], universe: list[Organization], 
                   if o.permalink not in held and portfolio_cats & set(o.categories)]
     scored = [(o, score_company(o, universe)) for o in candidates]
     scored.sort(key=lambda pair: pair[1].score, reverse=True)
-    return scored[:limit]
+    return scored if limit is None else scored[:limit]

@@ -18,11 +18,16 @@ class Snapshot(BaseModel):
     delivered_signal_ids: list[str] = Field(default_factory=list)
 
     @classmethod
-    def from_detection(cls, orgs: list[Organization], detection) -> "Snapshot":
+    def from_detection(cls, orgs: list[Organization], detection,
+                       cut_signal_ids: set[str] | frozenset[str] = frozenset()) -> "Snapshot":
+        # Signals cut by a section cap must NOT be recorded as seen — the cap + dedupe trap:
+        # if they were, they'd never surface again. Excluding their uuids here lets
+        # detect_changes re-detect them next run instead of silently swallowing them.
+        cut_uuids = {s.id.split(":", 1)[1] for s in detection.signals if s.id in cut_signal_ids}
         return cls(
-            funding_round_ids=[r.uuid for o in orgs for r in o.funding_rounds],
-            news_ids=[n.uuid for o in orgs for n in o.news],
-            delivered_signal_ids=[s.id for s in detection.signals],
+            funding_round_ids=[r.uuid for o in orgs for r in o.funding_rounds if r.uuid not in cut_uuids],
+            news_ids=[n.uuid for o in orgs for n in o.news if n.uuid not in cut_uuids],
+            delivered_signal_ids=[s.id for s in detection.signals if s.id not in cut_signal_ids],
         )
 
     @classmethod
