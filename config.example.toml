@@ -6,3 +6,6 @@ exclude = []
 # (reliable/directional) plus NinjaOne, which looks hot but is contracting: "intervene, verify".
 # Deel (score 17) still stays correctly suppressed. Calibrate, don't suppress.
 momentum_threshold = 50
+max_movers = 5
+max_sourcing = 2   # matches the approved mock: two off-portfolio leads above threshold
+max_events = 8

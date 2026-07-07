@@ -14,6 +14,9 @@ class Config(BaseModel):
     recipients: list[EmailStr] = Field(min_length=1)
     exclude: list[str] = Field(default_factory=list)
     momentum_threshold: int = 60                      # 0-100 inclusion cutoff
+    max_movers: int = Field(default=5, ge=1)           # per-section render caps (item 6: event flood)
+    max_sourcing: int = Field(default=3, ge=1)
+    max_events: int = Field(default=8, ge=1)
 
     @field_validator("momentum_threshold")
     @classmethod
