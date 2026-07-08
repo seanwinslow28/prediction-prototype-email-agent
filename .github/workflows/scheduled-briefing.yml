@@ -1,0 +1,69 @@
+name: Scheduled VC Briefing
+
+on:
+  workflow_dispatch:
+  schedule:
+    # 8:00 AM America/New_York during daylight saving time.
+    # GitHub Actions cron runs in UTC; adjust to 13:00 UTC when Eastern Standard Time matters.
+    - cron: "0 12 * * 1-5"
+
+jobs:
+  send-briefing:
+    name: Send weekday briefing
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install package
+        run: python -m pip install -e .
+
+      - name: Write CI briefing config
+        env:
+          VCBRIEF_RECIPIENTS: ${{ secrets.VCBRIEF_RECIPIENTS }}
+        run: |
+          python - <<'PY'
+          import os
+          from pathlib import Path
+
+          recipients = [
+              item.strip()
+              for item in os.environ.get("VCBRIEF_RECIPIENTS", "").split(",")
+              if item.strip()
+          ]
+          if not recipients:
+              raise SystemExit("VCBRIEF_RECIPIENTS secret is required")
+
+          quoted = ", ".join(repr(item) for item in recipients)
+          Path("config.ci.toml").write_text(
+              "\n".join(
+                  [
+                      'fund = "Cedarbridge"',
+                      'portfolio = ["ninjaone", "ramp", "wiz", "anthropic", "deel"]',
+                      f"recipients = [{quoted}]",
+                      "exclude = []",
+                      "momentum_threshold = 50",
+                      "max_movers = 5",
+                      "max_sourcing = 2",
+                      "max_events = 8",
+                      "",
+                  ]
+              )
+          )
+          PY
+
+      - name: Send briefing
+        env:
+          VCBRIEF_SMTP_HOST: ${{ secrets.VCBRIEF_SMTP_HOST }}
+          VCBRIEF_SMTP_PORT: ${{ secrets.VCBRIEF_SMTP_PORT }}
+          VCBRIEF_SMTP_USER: ${{ secrets.VCBRIEF_SMTP_USER }}
+          VCBRIEF_SMTP_PASS: ${{ secrets.VCBRIEF_SMTP_PASS }}
+          VCBRIEF_SMTP_FROM: ${{ secrets.VCBRIEF_SMTP_FROM }}
+        run: python -m vcbrief.cli --config config.ci.toml --send --snapshot out/scheduled-snapshot.json
