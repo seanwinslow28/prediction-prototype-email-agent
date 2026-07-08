@@ -1,28 +1,46 @@
-<!doctype html><html><head><meta charset="utf-8">
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cedarbridge briefing: 4 moving · NinjaOne needs a look</title>
 <style>
- body{font-family:'Public Sans',system-ui,sans-serif;color:#212b36;background:#fafafa;margin:0;padding:24px}
+ *{box-sizing:border-box}
+ body{font-family:'Public Sans',system-ui,sans-serif;color:#212b36;background:#fafafa;margin:0;padding:24px;line-height:1.35}
  .wrap{max-width:640px;margin:0 auto}
- h1{font-size:20px;color:#146aff;margin:0 0 4px}
+ h1{font-size:20px;color:#005bd6;margin:0 0 4px;overflow-wrap:anywhere}
  h2{font-size:15px;color:#212b36;margin:0 0 8px}
  .mover{background:#fff;border:1px solid #e6e8eb;border-radius:8px;padding:16px;margin:12px 0}
+ .card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:0 0 10px}
+ .card-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;flex:1}
+ .co-name{font-size:15px;overflow-wrap:anywhere}
+ .metric{text-align:right;white-space:nowrap;color:#526b80;line-height:1.15}
  .score{font-size:28px;font-weight:600}
+ .score-label{font-size:12px;font-weight:700;color:#526b80;margin-left:3px}
+ .metric .conf-high,.metric .conf-medium,.metric .conf-low{display:block;font-size:12px;font-weight:700;margin-top:2px}
  .conf-high{color:#0b7a55}.conf-medium{color:#3552c4}.conf-low{color:#b3471d}
- .why{color:#60788c;font-size:13px;margin:6px 0 0;padding-left:18px}
- .sec{margin-top:24px}.evt{font-size:14px;margin:6px 0}
- .chip{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;margin-right:6px;vertical-align:middle}
- .act{background:#eef4ff;color:#146aff}
+ .why{color:#526b80;font-size:13px;margin:8px 0 0;padding-left:18px;overflow-wrap:anywhere}
+ .sec{margin-top:24px}.evt{font-size:14px;margin:6px 0;overflow-wrap:anywhere}
+ .chip{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;margin-right:6px;vertical-align:middle;line-height:1.2}
+ .act{background:#eef4ff;color:#005bd6}
+ .badge-intervene{background:#fbeee7;color:#b3471d}
+ .badge-source{background:#e7f5ef;color:#0b7a55}
  .tr-reliable{background:#e7f5ef;color:#0b7a55}
  .tr-directional{background:#eceefb;color:#3552c4}
  .tr-verify{background:#fbeee7;color:#b3471d}
- .rx{font-size:13px;color:#212b36;margin:10px 0 0}
- .trust-why{font-size:12px;color:#60788c;margin:3px 0 0}
+ .rx{font-size:13px;color:#212b36;margin:8px 0 0;overflow-wrap:anywhere}
+ .trust-why{font-size:12px;color:#526b80;margin:3px 0 0;overflow-wrap:anywhere}
  .glance{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 12px}
- .g-chip{display:inline-block;font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px;background:#eef4ff;color:#146aff}
+ .g-chip{display:inline-block;font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px;background:#eef4ff;color:#005bd6}
  .g-warn{background:#fbeee7;color:#b3471d}
  .g-src{background:#e7f5ef;color:#0b7a55}
- .lede{font-size:14.5px;line-height:1.55;color:#212b36;margin:0;max-width:58ch}
- .overflow{color:#60788c;font-size:12px;margin:6px 0 0}
-</style></head><body><div class="wrap">
+ .lede{font-size:14.5px;line-height:1.55;color:#212b36;margin:0;max-width:58ch;overflow-wrap:anywhere}
+ .overflow{color:#526b80;font-size:12px;margin:6px 0 0}
+ .footnote{color:#526b80;font-size:12px;line-height:1.45;margin-top:24px;overflow-wrap:anywhere}
+ @media (max-width:430px){
+   body{padding:20px}
+   .mover{padding:14px}
+   .card-top{gap:8px}
+   .score{font-size:26px}
+ }
+</style></head><body><main class="wrap">
  <h1>Cedarbridge briefing: 4 moving · NinjaOne needs a look</h1>
  <div class="glance">
    <span class="g-chip">4 momentum movers</span>
@@ -32,40 +50,68 @@
  <p class="lede">Anthropic, Wiz, and Ramp are compounding on recent rounds and hiring. <strong>NinjaOne&#39;s momentum leans on its raise while headcount contracts; worth a check-in before you add.</strong> Two off-portfolio companies are heating up in your markets.</p>
  <div class="sec"><h2>Momentum movers</h2>
  
-   <div class="mover"><span class="score">77</span>
-     <span class="conf-high"> &middot; high confidence</span>
-     <strong> Anthropic</strong>
+   <div class="mover">
+     <div class="card-top">
+       <div class="card-title">
+         <span class="chip act badge-double_down">Double down</span>
+         <strong class="co-name">Anthropic</strong>
+       </div>
+       <div class="metric"><span class="score">77</span><span class="score-label">/100 momentum</span>
+         <span class="conf-high">high input coverage</span>
+       </div>
+     </div>
      <ul class="why"><li>last raised Series F on 2026-03-01 (+9 pts)</li><li>last round $2000M (+22 pts)</li><li>headcount +30% over 90d (+24 pts)</li><li>2 competitors in its categories (+22 pts)</li></ul>
      
-     <p class="rx"><span class="chip act">Double down</span>Anthropic is compounding on a recent round and growing headcount; consider your pro-rata.</p>
-     <p class="trust-why"><span class="chip tr-directional">Directional</span>Inputs are complete but the last round is aging; confirm the trend is still live.</p>
+     <p class="rx">Anthropic is compounding on a recent round and growing headcount; consider your pro-rata.</p>
+     <p class="trust-why"><span class="chip tr-directional">Trust: Directional</span>Inputs are complete but the last round is aging; confirm the trend is still live.</p>
      
    </div>
-   <div class="mover"><span class="score">64</span>
-     <span class="conf-high"> &middot; high confidence</span>
-     <strong> Wiz</strong>
+   <div class="mover">
+     <div class="card-top">
+       <div class="card-title">
+         <span class="chip act badge-double_down">Double down</span>
+         <strong class="co-name">Wiz</strong>
+       </div>
+       <div class="metric"><span class="score">64</span><span class="score-label">/100 momentum</span>
+         <span class="conf-high">high input coverage</span>
+       </div>
+     </div>
      <ul class="why"><li>last raised Series E on 2026-05-15 (+16 pts)</li><li>last round $1000M (+20 pts)</li><li>headcount +15% over 90d (+14 pts)</li><li>3 competitors in its categories (+15 pts)</li></ul>
      
-     <p class="rx"><span class="chip act">Double down</span>Wiz is compounding on a recent round and growing headcount; consider your pro-rata.</p>
-     <p class="trust-why"><span class="chip tr-reliable">Reliable</span>Inputs are complete and the driving event is recent, so this is safe to act on.</p>
+     <p class="rx">Wiz is compounding on a recent round and growing headcount; consider your pro-rata.</p>
+     <p class="trust-why"><span class="chip tr-reliable">Trust: Reliable</span>Inputs are complete and the driving event is recent, so this is safe to act on.</p>
      
    </div>
-   <div class="mover"><span class="score">60</span>
-     <span class="conf-high"> &middot; high confidence</span>
-     <strong> Ramp</strong>
+   <div class="mover">
+     <div class="card-top">
+       <div class="card-title">
+         <span class="chip act badge-double_down">Double down</span>
+         <strong class="co-name">Ramp</strong>
+       </div>
+       <div class="metric"><span class="score">60</span><span class="score-label">/100 momentum</span>
+         <span class="conf-high">high input coverage</span>
+       </div>
+     </div>
      <ul class="why"><li>last raised Series E on 2026-06-10 (+22 pts)</li><li>last round $300M (+14 pts)</li><li>headcount +22% over 90d (+20 pts)</li><li>4 competitors in its categories (+5 pts)</li></ul>
      
-     <p class="rx"><span class="chip act">Double down</span>Ramp is compounding on a recent round and growing headcount; consider your pro-rata.</p>
-     <p class="trust-why"><span class="chip tr-reliable">Reliable</span>Inputs are complete and the driving event is recent, so this is safe to act on.</p>
+     <p class="rx">Ramp is compounding on a recent round and growing headcount; consider your pro-rata.</p>
+     <p class="trust-why"><span class="chip tr-reliable">Trust: Reliable</span>Inputs are complete and the driving event is recent, so this is safe to act on.</p>
      
    </div>
-   <div class="mover"><span class="score">51</span>
-     <span class="conf-high"> &middot; high confidence</span>
-     <strong> NinjaOne</strong>
+   <div class="mover">
+     <div class="card-top">
+       <div class="card-title">
+         <span class="chip act badge-intervene">Intervene</span>
+         <strong class="co-name">NinjaOne</strong>
+       </div>
+       <div class="metric"><span class="score">51</span><span class="score-label">/100 momentum</span>
+         <span class="conf-high">high input coverage</span>
+       </div>
+     </div>
      <ul class="why"><li>last raised Series C on 2026-06-01 (+20 pts)</li><li>last round $400M (+16 pts)</li><li>headcount -3% over 90d (+1 pts)</li><li>3 competitors in its categories (+15 pts)</li></ul>
      
-     <p class="rx"><span class="chip act">Intervene</span>NinjaOne shows high surface heat but contracting headcount; check in before adding to the position.</p>
-     <p class="trust-why"><span class="chip tr-verify">Verify</span>Momentum leans on a recent raise while headcount is contracting; corroborate before acting.</p>
+     <p class="rx">NinjaOne shows high surface heat but contracting headcount; check in before adding to the position.</p>
+     <p class="trust-why"><span class="chip tr-verify">Trust: Verify</span>Momentum leans on a recent raise while headcount is contracting; corroborate before acting.</p>
      
    </div>
  
@@ -73,17 +119,27 @@
  
  <div class="sec"><h2>Sourcing leads</h2>
    
-   <div class="mover"><span class="score">81</span>
-     <strong> OpenAI</strong>
-     <span class="chip act">Source</span><span class="chip tr-reliable">Reliable</span>
+   <div class="mover">
+     <div class="card-top">
+       <div class="card-title">
+         <span class="chip act badge-source">Source</span>
+         <strong class="co-name">OpenAI</strong>
+       </div>
+       <div class="metric"><span class="score">81</span><span class="score-label">/100 momentum</span></div>
+     </div>
      <p class="rx">OpenAI is gaining momentum in Artificial Intelligence and isn&#39;t in your portfolio yet.</p>
-     <p class="trust-why">Inputs are complete and the driving event is recent, so this is safe to act on.</p>
+     <p class="trust-why"><span class="chip tr-reliable">Trust: Reliable</span>Inputs are complete and the driving event is recent, so this is safe to act on.</p>
    </div>
-   <div class="mover"><span class="score">60</span>
-     <strong> Arctic Wolf</strong>
-     <span class="chip act">Source</span><span class="chip tr-reliable">Reliable</span>
+   <div class="mover">
+     <div class="card-top">
+       <div class="card-title">
+         <span class="chip act badge-source">Source</span>
+         <strong class="co-name">Arctic Wolf</strong>
+       </div>
+       <div class="metric"><span class="score">60</span><span class="score-label">/100 momentum</span></div>
+     </div>
      <p class="rx">Arctic Wolf is gaining momentum in Cyber Security and isn&#39;t in your portfolio yet.</p>
-     <p class="trust-why">Inputs are complete and the driving event is recent, so this is safe to act on.</p>
+     <p class="trust-why"><span class="chip tr-reliable">Trust: Reliable</span>Inputs are complete and the driving event is recent, so this is safe to act on.</p>
    </div>
  <p class="overflow">+2 more above threshold.</p>
  </div>
@@ -91,5 +147,5 @@
    <div class="evt">Arctic Wolf &mdash; Cyber Security</div><div class="evt">SentinelOne &mdash; Cyber Security</div><div class="evt">Brex &mdash; FinTech, Financial Services</div><div class="evt">Mercury &mdash; FinTech, Financial Services</div><div class="evt">Rippling &mdash; HR Tech, FinTech</div><div class="evt">Cohere &mdash; Artificial Intelligence, AI Infrastructure</div><div class="evt">OpenAI &mdash; Artificial Intelligence, AI Infrastructure</div></div>
  <div class="sec"><h2>Market pulse</h2>
    <div class="evt">AI Infrastructure &middot; 1 portfolio company</div><div class="evt">Artificial Intelligence &middot; 1 portfolio company</div><div class="evt">Cloud Security &middot; 1 portfolio company</div><div class="evt">Cyber Security &middot; 2 portfolio companies</div><div class="evt">FinTech &middot; 2 portfolio companies</div><div class="evt">Financial Services &middot; 1 portfolio company</div><div class="evt">HR Tech &middot; 1 portfolio company</div><div class="evt">IT Infrastructure &middot; 1 portfolio company</div></div>
- <p style="color:#9aa7b2;font-size:11px;margin-top:24px">Synthetic, illustrative data. Momentum is a transparent v0 rubric &mdash; see the intent spec. Calibration here is evidence quality; in production it is the Eval Harness hit-rate.</p>
-</div></body></html>
+ <p class="footnote">Synthetic, illustrative data. Momentum is a transparent v0 rubric &mdash; see the intent spec. Calibration here is evidence quality; in production it is the Eval Harness hit-rate.</p>
+</main></body></html>
