@@ -14,6 +14,16 @@ def test_render_includes_score_and_decomposition():
     assert "last round $400M" in html        # the 'why' is visible
 
 
+def test_render_has_document_metadata_and_main_landmark():
+    d = _empty_digest(subject="Cedarbridge briefing")
+    html = render_html(d, Lede(compounding="No notable movement."))
+    assert '<html lang="en">' in html
+    assert '<meta name="viewport" content="width=device-width, initial-scale=1">' in html
+    assert "<title>Cedarbridge briefing</title>" in html
+    assert '<main class="wrap">' in html and "</main>" in html
+    assert 'style="color:#9aa7b2' not in html
+
+
 def test_render_shows_action_calibration_sourcing_and_market_pulse():
     d = Digest(subject="x", is_baseline=False, sections={
         "momentum_movers": [{
