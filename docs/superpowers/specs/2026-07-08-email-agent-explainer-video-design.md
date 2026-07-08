@@ -250,7 +250,7 @@ Tone:
 5. Review keyframes and regenerate weak ones before motion.
 6. Write one Seedance 2.0 motion prompt per accepted keyframe.
 7. Estimate Seedance 2.0 cost before generating.
-8. Animate each keyframe into a 5-7 second clip with `seedance_2_0`.
+8. Animate each keyframe into an approximately 9-second clip with `seedance_2_0`.
 9. Generate vintage narrator voiceover.
 10. Generate or select the jaunty vintage training-film music bed.
 11. Assemble clips, VO, music, captions, and vintage post effects locally.
@@ -275,7 +275,7 @@ Motion:
 ```text
 model: seedance_2_0
 aspect_ratio: 16:9
-duration: 5
+duration: 9
 resolution: 720p
 genre: comedy
 generate_audio: false
