@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Email Agent Explainer Video</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--blue:#146aff;--ink:#212b36;--muted:#60788c;--faint:#5e7184;--paper:#fafafa;--line:#e6e8eb}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:'Public Sans',system-ui,sans-serif}
+  .wrap{max-width:860px;margin:0 auto;padding:28px 20px 44px}
+  .brand{font-size:13px;font-weight:700;color:var(--blue);letter-spacing:.02em}
+  h1{font-size:28px;font-weight:700;margin:8px 0 8px}
+  .sub{font-size:14px;color:var(--muted);line-height:1.5;margin:0 0 18px;max-width:66ch}
+  .links{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+  .pill{display:inline-block;font-size:12.5px;font-weight:600;color:var(--blue);background:#eef4ff;border:1px solid #d7e5ff;border-radius:99px;padding:5px 12px;text-decoration:none}
+  .pill:hover{background:#e2edff}
+  .video{width:100%;aspect-ratio:16/9;background:#111;border:1px solid var(--line);border-radius:10px;display:block;box-shadow:0 1px 3px rgba(33,43,54,.08)}
+  .note{font-size:12.5px;color:var(--faint);line-height:1.5;margin-top:14px}
+  a:focus-visible,.pill:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="brand">vcbrief · email agent explainer</div>
+  <h1>Email Agent Explainer Video</h1>
+  <p class="sub">A vintage-style explanation of the PM reasoning behind vcbrief: the investor problem, the scoped V1, and the guardrails that make the email agent trustworthy.</p>
+  <video class="video" src="assets/vcbrief-explainer.mp4" controls preload="metadata" poster=""></video>
+  <p class="note">Rubberhose + instructional-film style. Synthetic, illustrative data only.</p>
+  <div class="links">
+    <a class="pill" href="/">Back to briefing</a>
+    <a class="pill" href="https://prediction-trust-card.vercel.app" target="_blank" rel="noopener">Prediction Trust Card</a>
+    <a class="pill" href="https://prediction-eval-harness.vercel.app" target="_blank" rel="noopener">Prediction Eval Harness</a>
+  </div>
+</main>
+</body>
+</html>
