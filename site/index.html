@@ -17,6 +17,11 @@
   .brand{font-size:13px;font-weight:700;color:var(--blue);letter-spacing:.02em}
   h1{font-size:26px;font-weight:700;margin:6px 0 6px}
   .sub{font-size:14px;color:var(--muted);line-height:1.5;margin:0 0 14px;max-width:62ch}
+  .links{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+  .pill{display:inline-block;font-size:12.5px;font-weight:600;color:var(--blue);
+        background:#eef4ff;border:1px solid #d7e5ff;border-radius:99px;
+        padding:5px 12px;text-decoration:none}
+  .pill:hover{background:#e2edff}
   .companions{font-size:12.5px;color:var(--faint);margin:0 0 22px}
   .companions a{color:var(--faint);text-decoration:underline;text-underline-offset:2px}
   .companions a:hover{color:var(--blue)}
@@ -42,6 +47,9 @@
   <p class="sub">An agent watches a fund's portfolio, competitors, and markets in Crunchbase-shaped
      data and emails a momentum briefing where <strong>every score decomposes into its evidence</strong>.
      Below is the real output of a run, not a mockup. Synthetic, clearly-labeled data.</p>
+  <div class="links">
+    <a class="pill" href="explainer.html">Email Agent Explainer Video</a>
+  </div>
   <p class="companions">Companion prototypes from the same thread:
     <a href="https://prediction-trust-card.vercel.app" target="_blank" rel="noopener">Prediction Trust Card</a> (makes one prediction defensible) ·
     <a href="https://prediction-eval-harness.vercel.app" target="_blank" rel="noopener">Prediction Eval Harness</a> (keeps the whole system honest)</p>
