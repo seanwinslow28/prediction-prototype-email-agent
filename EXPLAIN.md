@@ -200,7 +200,7 @@ that machine, supervised the whole way.
 Research brief, PRD, a red-team pass on the PRD, then an intent spec run through an audit gate (my
 own intent-engineering MCP server) that failed it twice before passing 25/25. The failures were the
 useful part: one hard constraint was living in a prompt instead of the architecture, and unattended
-ambiguity had no defined behavior. Then a test-first build against that spec: 83 tests, fully
+ambiguity had no defined behavior. Then a test-first build against that spec: 86 tests, fully
 offline, LLM and SMTP injected and mocked. The full trail is in `docs/00` through `docs/07`.
 
 That's the actual thesis of this take-home: an agent that emails investors is production software
