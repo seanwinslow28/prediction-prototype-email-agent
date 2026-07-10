@@ -8,10 +8,11 @@
  h1{font-size:20px;color:#005bd6;margin:0 0 4px;overflow-wrap:anywhere}
  h2{font-size:15px;color:#212b36;margin:0 0 8px}
  .mover{background:#fff;border:1px solid #e6e8eb;border-radius:8px;padding:16px;margin:12px 0}
- .card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:0 0 10px}
- .card-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;flex:1}
- .co-name{font-size:15px;overflow-wrap:anywhere}
- .metric{text-align:right;white-space:nowrap;color:#526b80;line-height:1.15}
+ .card-top{width:100%;border-collapse:collapse;margin:0 0 10px}
+ .card-top td{padding:0;vertical-align:top}
+ .card-title{overflow-wrap:anywhere}
+ .co-name{font-size:15px;overflow-wrap:anywhere;vertical-align:middle}
+ .metric{text-align:right;white-space:nowrap;color:#526b80;line-height:1.15;width:1%;padding-left:12px}
  .score{font-size:28px;font-weight:600}
  .score-label{font-size:12px;font-weight:700;color:#526b80;margin-left:3px}
  .metric .conf-high,.metric .conf-medium,.metric .conf-low{display:block;font-size:12px;font-weight:700;margin-top:2px}
@@ -37,7 +38,6 @@
  @media (max-width:430px){
    body{padding:20px}
    .mover{padding:14px}
-   .card-top{gap:8px}
    .score{font-size:26px}
  }
 </style></head><body><main class="wrap">
@@ -51,15 +51,15 @@
  {% if d.sections.momentum_movers %}<div class="sec"><h2>Momentum movers</h2>
  {% for m in d.sections.momentum_movers %}
    <div class="mover">
-     <div class="card-top">
-       <div class="card-title">
+     <table class="card-top" role="presentation" cellpadding="0" cellspacing="0" width="100%"><tr>
+       <td class="card-title">
          {% if m.action_label %}<span class="chip act badge-{{ m.action }}">{{ m.action_label }}</span>{% endif %}
          <strong class="co-name">{{ m.name }}</strong>
-       </div>
-       <div class="metric"><span class="score">{{ m.score }}</span><span class="score-label">/100 momentum</span>
+       </td>
+       <td class="metric"><span class="score">{{ m.score }}</span><span class="score-label">/100 momentum</span>
          <span class="conf-{{ m.confidence }}">{{ m.confidence }} input coverage</span>
-       </div>
-     </div>
+       </td>
+     </tr></table>
      <ul class="why">{% for w in m.why %}<li>{{ w }}</li>{% endfor %}</ul>
      {% if m.action_label %}
      <p class="rx">{{ m.rationale }}</p>
@@ -75,13 +75,13 @@
  {% if d.sections.sourcing_leads %}<div class="sec"><h2>Sourcing leads</h2>
    {% for s in d.sections.sourcing_leads %}
    <div class="mover">
-     <div class="card-top">
-       <div class="card-title">
+     <table class="card-top" role="presentation" cellpadding="0" cellspacing="0" width="100%"><tr>
+       <td class="card-title">
          <span class="chip act badge-source">{{ s.action_label }}</span>
          <strong class="co-name">{{ s.name }}</strong>
-       </div>
-       <div class="metric"><span class="score">{{ s.score }}</span><span class="score-label">/100 momentum</span></div>
-     </div>
+       </td>
+       <td class="metric"><span class="score">{{ s.score }}</span><span class="score-label">/100 momentum</span></td>
+     </tr></table>
      <p class="rx">{{ s.rationale }}</p>
      <p class="trust-why"><span class="chip tr-{{ s.trust }}">Trust: {{ s.trust_label }}</span>{{ s.trust_why }}</p>
    </div>{% endfor %}
