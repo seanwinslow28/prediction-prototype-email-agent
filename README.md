@@ -8,6 +8,24 @@ never a raw data dump. Synthetic, illustrative data only.
 Built **spec-first** to prove a point: you plan an agent like this, you don't vibe-code it,
 so it doesn't break. The full story is in [`docs/`](./docs).
 
+## For the Crunchbase team
+
+Everything below runs offline on synthetic data — no API key, no network, no setup traps:
+
+```bash
+git clone https://github.com/seanwinslow28/prediction-prototype-email-agent.git
+cd prediction-prototype-email-agent
+python -m venv .venv && . .venv/bin/activate && pip install -e ".[dev]"
+pytest -q                                             # 86 tests, fully offline
+python -m vcbrief.cli --config config.example.toml    # writes out/digest_preview.html
+```
+
+Open `out/digest_preview.html`, then run the CLI once more: the first run is the flagged
+baseline by design, and the second run is the synthesized briefing the agent actually emails.
+The PM reasoning and edge-case decisions are in [`EXPLAIN.md`](./EXPLAIN.md); the spec-first
+trail (research brief → PRD → red-team → 25/25 audited intent spec → test-first plan) is in
+[`docs/`](./docs).
+
 ## Status: V1 complete, plus a follow-up upgrade
 
 The full P0 vertical slice is built and green: typed Crunchbase-shaped models, a read-only
@@ -21,15 +39,15 @@ On top of P0 sits the **Action + Calibration** layer ([`docs/08-followup-action-
 every flagged company now carries a recommended action (double down / intervene / source) and a
 calibration read (reliable / directional / verify) of how much to trust it. That calibration read is
 the seam to the two sibling prototypes in this "trust engine" family, the
-[Prediction Trust Card](https://github.com/seanwinslow28/crunchbase-trust-card) and the
-[Eval Harness](https://github.com/seanwinslow28/crunchbase-eval-harness): here it is evidence quality
+[Prediction Trust Card](https://prediction-trust-card.vercel.app) and the
+[Eval Harness](https://prediction-eval-harness.vercel.app): here it is evidence quality
 on synthetic data; in production it is the Harness's per-segment hit-rate.
 
 **Requires Python 3.11+**
 ```bash
 python -m venv .venv && . .venv/bin/activate
 pip install -e ".[dev]"
-pytest -q                       # full suite green (83 tests, offline)
+pytest -q                       # full suite green (86 tests, offline)
 ```
 
 Generate a briefing preview from the demo config:
